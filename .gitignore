@@ -1,0 +1,22 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+dist/
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+
+# Datasets and uploads (never commit)
+backend/data/raw/
+backend/data/processed/
+backend/uploads/
+
+# Editor/OS
+.vscode/
+.DS_Store
