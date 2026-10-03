@@ -1,5 +1,47 @@
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { Construction } from 'lucide-react'
+import AppLayout from './components/layout/AppLayout'
+import { EmptyState } from './components/ui/Feedback'
 import AuthPage from './features/auth/AuthPage'
+import DashboardPage from './features/dashboard/DashboardPage'
+
+function Placeholder({ title }: { title: string }) {
+  return (
+    <div className="space-y-6">
+      <h1 className="text-2xl font-semibold">{title}</h1>
+      <EmptyState
+        icon={Construction}
+        title="Not built yet"
+        description="This page will be implemented in a later phase."
+      />
+    </div>
+  )
+}
+
+const placeholderPages = [
+  { path: 'cases', title: 'Cases' },
+  { path: 'evidence', title: 'Evidence' },
+  { path: 'entities', title: 'Entities' },
+  { path: 'graph', title: 'Relationship Graph' },
+  { path: 'review', title: 'Review Center' },
+  { path: 'timeline', title: 'Timeline' },
+  { path: 'audit', title: 'Audit Log' },
+  { path: 'datasets', title: 'Dataset Management' },
+  { path: 'settings', title: 'Settings' },
+]
 
 export default function App() {
-  return <AuthPage />
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/login" element={<AuthPage />} />
+        <Route element={<AppLayout />}>
+          <Route index element={<DashboardPage />} />
+          {placeholderPages.map(({ path, title }) => (
+            <Route key={path} path={path} element={<Placeholder title={title} />} />
+          ))}
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  )
 }
