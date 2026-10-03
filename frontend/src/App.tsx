@@ -2,7 +2,9 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { Construction } from 'lucide-react'
 import AppLayout from './components/layout/AppLayout'
 import { EmptyState } from './components/ui/Feedback'
+import { ToastProvider } from './components/ui/Toast'
 import AuthPage from './features/auth/AuthPage'
+import ComponentTestPage from './features/dashboard/ComponentTestPage'
 import DashboardPage from './features/dashboard/DashboardPage'
 
 function Placeholder({ title }: { title: string }) {
@@ -32,16 +34,19 @@ const placeholderPages = [
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/login" element={<AuthPage />} />
-        <Route element={<AppLayout />}>
-          <Route index element={<DashboardPage />} />
-          {placeholderPages.map(({ path, title }) => (
-            <Route key={path} path={path} element={<Placeholder title={title} />} />
-          ))}
-        </Route>
-      </Routes>
-    </BrowserRouter>
+    <ToastProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/login" element={<AuthPage />} />
+          <Route element={<AppLayout />}>
+            <Route index element={<DashboardPage />} />
+            <Route path="test" element={<ComponentTestPage />} />
+            {placeholderPages.map(({ path, title }) => (
+              <Route key={path} path={path} element={<Placeholder title={title} />} />
+            ))}
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    </ToastProvider>
   )
 }
