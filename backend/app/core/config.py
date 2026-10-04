@@ -12,6 +12,9 @@ class Settings(BaseSettings):
     jwt_secret: str
     jwt_algorithm: str = "HS256"
     access_token_minutes: int = 15
+    refresh_token_days: int = 7
+    # Must be True in production so the refresh cookie is only sent over HTTPS.
+    cookie_secure: bool = False
     cors_origins: str = "http://localhost:5173"
 
     @property

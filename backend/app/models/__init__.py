@@ -7,6 +7,7 @@ from app.models.case_member import CaseMember
 from app.models.entity import Entity
 from app.models.entity_mention import EntityMention
 from app.models.evidence import Evidence
+from app.models.refresh_token import RefreshToken
 from app.models.relationship import Relationship
 from app.models.user import User
 
@@ -18,6 +19,7 @@ __all__ = [
     "Entity",
     "EntityMention",
     "Evidence",
+    "RefreshToken",
     "Relationship",
     "User",
 ]
