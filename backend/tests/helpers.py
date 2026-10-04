@@ -25,3 +25,10 @@ def cookie_header(token: str) -> dict:
 
 def bearer(token: str) -> dict:
     return {"Authorization": f"Bearer {token}"}
+
+
+def auth_headers(client, email: str, name: str = "Test User") -> dict:
+    """Register a user, log in, and return headers that carry the access token."""
+    register(client, email=email, name=name)
+    token = login(client, email=email).json()["access_token"]
+    return bearer(token)

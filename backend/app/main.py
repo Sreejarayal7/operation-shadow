@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
 from app.db.session import get_db
-from app.routers import auth
+from app.routers import auth, cases, members
 
 logger = logging.getLogger("operation_shadow")
 
@@ -26,6 +26,8 @@ app.add_middleware(
 )
 
 app.include_router(auth.router)
+app.include_router(cases.router)
+app.include_router(members.router)
 
 
 @app.get("/health")
