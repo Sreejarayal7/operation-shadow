@@ -7,6 +7,7 @@ from app.core.security import create_access_token, hash_password, verify_passwor
 from app.db.session import get_db
 from app.models.user import User
 from app.schemas.auth import LoginRequest, RegisterRequest, TokenOut, UserOut
+from app.services.audit_service import record_event
 from app.services.token_service import (
     InvalidRefreshToken,
     issue_refresh_token,
@@ -49,9 +50,11 @@ def _clear_refresh_cookie(response: Response) -> None:
 @router.post("/register", response_model=UserOut, status_code=status.HTTP_201_CREATED)
 def register(body: RegisterRequest, db: Session = Depends(get_db)):
     try:
-        return create_user(db, body.email, body.full_name, body.password)
+        user = create_user(db, body.email, body.full_name, body.password)
     except EmailAlreadyRegistered:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Email is already registered")
+    record_event(db, "auth.register", user_id=user.id, target_type="user", target_id=user.id)
+    return user
 
 
 @router.post("/login", response_model=TokenOut)
@@ -60,11 +63,19 @@ def login(body: LoginRequest, response: Response, db: Session = Depends(get_db))
     password_ok = verify_password(body.password, user.password_hash if user else _DUMMY_HASH)
 
     if user is None or not password_ok or not user.is_active:
+        # The email is not stored for failed attempts; only the user id if the account exists.
+        record_event(
+            db,
+            "auth.login_failed",
+            user_id=user.id if user else None,
+            detail={"reason": "inactive_account" if (user and password_ok) else "bad_credentials"},
+        )
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Incorrect email or password",
         )
     _set_refresh_cookie(response, issue_refresh_token(db, user.id))
+    record_event(db, "auth.login", user_id=user.id, target_type="user", target_id=user.id)
     return TokenOut(access_token=create_access_token(str(user.id)), user=user)
 
 
@@ -92,7 +103,9 @@ def logout(
     db: Session = Depends(get_db),
 ):
     if refresh_token:
-        revoke_refresh_token(db, refresh_token)
+        user_id = revoke_refresh_token(db, refresh_token)
+        if user_id:
+            record_event(db, "auth.logout", user_id=user_id, target_type="user", target_id=user_id)
     _clear_refresh_cookie(response)
 
 

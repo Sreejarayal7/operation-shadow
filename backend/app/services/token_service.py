@@ -71,12 +71,15 @@ def rotate_refresh_token(db: Session, raw_token: str) -> tuple[User, str]:
     return user, new_raw
 
 
-def revoke_refresh_token(db: Session, raw_token: str) -> None:
-    """Logout. Safe to call with an unknown or already-revoked token."""
-    now = datetime.now(timezone.utc)
-    db.execute(
-        update(RefreshToken)
-        .where(RefreshToken.token_hash == _hash(raw_token), RefreshToken.revoked_at.is_(None))
-        .values(revoked_at=now)
+def revoke_refresh_token(db: Session, raw_token: str) -> uuid.UUID | None:
+    """Logout. Returns the user id if a live token was revoked, else None. Safe to repeat."""
+    row = db.scalar(
+        select(RefreshToken).where(
+            RefreshToken.token_hash == _hash(raw_token), RefreshToken.revoked_at.is_(None)
+        )
     )
+    if row is None:
+        return None
+    row.revoked_at = datetime.now(timezone.utc)
     db.commit()
+    return row.user_id
