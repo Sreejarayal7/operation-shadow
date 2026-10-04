@@ -4,6 +4,9 @@ import { motion } from 'framer-motion'
 import { ShieldCheck } from 'lucide-react'
 import Button from '../../components/ui/Button'
 import Input from '../../components/ui/Input'
+import { useToast } from '../../components/ui/Toast'
+import { errorMessage } from '../../lib/api'
+import { useAuth } from './AuthContext'
 
 type Mode = 'login' | 'register'
 
@@ -34,10 +37,12 @@ function validate(mode: Mode, values: Record<string, string>): FormErrors {
 }
 
 export default function AuthPage() {
+  const { login, register } = useAuth()
+  const { notify } = useToast()
   const [mode, setMode] = useState<Mode>('login')
   const [values, setValues] = useState({ fullName: '', email: '', password: '', confirm: '' })
   const [errors, setErrors] = useState<FormErrors>({})
-  const [notice, setNotice] = useState('')
+  const [submitting, setSubmitting] = useState(false)
 
   const isLogin = mode === 'login'
 
@@ -48,18 +53,25 @@ export default function AuthPage() {
   function switchMode(next: Mode) {
     setMode(next)
     setErrors({})
-    setNotice('')
   }
 
-  function handleSubmit(event: FormEvent) {
+  async function handleSubmit(event: FormEvent) {
     event.preventDefault()
     const found = validate(mode, values)
     setErrors(found)
-    if (Object.keys(found).length === 0) {
-      // Phase 5 replaces this with a real call to the backend.
-      setNotice('Form is valid. The backend is not connected yet (Phase 5).')
-    } else {
-      setNotice('')
+    if (Object.keys(found).length > 0) return
+
+    setSubmitting(true)
+    try {
+      if (isLogin) {
+        await login(values.email, values.password)
+      } else {
+        await register(values.email, values.fullName.trim(), values.password)
+      }
+      // On success the route guard moves you to the dashboard automatically.
+    } catch (error) {
+      notify('error', errorMessage(error, isLogin ? 'Sign in failed.' : 'Registration failed.'))
+      setSubmitting(false)
     }
   }
 
@@ -129,15 +141,9 @@ export default function AuthPage() {
             />
           )}
 
-          <Button type="submit" className="w-full">
+          <Button type="submit" className="w-full" loading={submitting}>
             {isLogin ? 'Sign in' : 'Create account'}
           </Button>
-
-          {notice && (
-            <p role="status" className="rounded-lg bg-ink-900 p-3 text-xs text-warn">
-              {notice}
-            </p>
-          )}
         </form>
 
         <p className="mt-6 text-center text-sm text-fg-muted">

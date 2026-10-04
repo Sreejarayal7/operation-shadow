@@ -3,7 +3,9 @@ import { Construction } from 'lucide-react'
 import AppLayout from './components/layout/AppLayout'
 import { EmptyState } from './components/ui/Feedback'
 import { ToastProvider } from './components/ui/Toast'
+import { AuthProvider } from './features/auth/AuthContext'
 import AuthPage from './features/auth/AuthPage'
+import { ProtectedRoute, PublicOnlyRoute } from './features/auth/RouteGuards'
 import ComponentTestPage from './features/dashboard/ComponentTestPage'
 import DashboardPage from './features/dashboard/DashboardPage'
 
@@ -35,18 +37,24 @@ const placeholderPages = [
 export default function App() {
   return (
     <ToastProvider>
-      <BrowserRouter>
-        <Routes>
-          <Route path="/login" element={<AuthPage />} />
-          <Route element={<AppLayout />}>
-            <Route index element={<DashboardPage />} />
-            <Route path="test" element={<ComponentTestPage />} />
-            {placeholderPages.map(({ path, title }) => (
-              <Route key={path} path={path} element={<Placeholder title={title} />} />
-            ))}
-          </Route>
-        </Routes>
-      </BrowserRouter>
+      <AuthProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route element={<PublicOnlyRoute />}>
+              <Route path="/login" element={<AuthPage />} />
+            </Route>
+            <Route element={<ProtectedRoute />}>
+              <Route element={<AppLayout />}>
+                <Route index element={<DashboardPage />} />
+                <Route path="test" element={<ComponentTestPage />} />
+                {placeholderPages.map(({ path, title }) => (
+                  <Route key={path} path={path} element={<Placeholder title={title} />} />
+                ))}
+              </Route>
+            </Route>
+          </Routes>
+        </BrowserRouter>
+      </AuthProvider>
     </ToastProvider>
   )
 }
