@@ -3,7 +3,15 @@ import type { FormEvent } from 'react'
 import axios from 'axios'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, useParams } from 'react-router-dom'
-import { Archive, ArchiveRestore, ArrowLeft, FolderX, Trash2, UserPlus } from 'lucide-react'
+import {
+  Archive,
+  ArchiveRestore,
+  ArrowLeft,
+  FileText,
+  FolderX,
+  Trash2,
+  UserPlus,
+} from 'lucide-react'
 import Button from '../../components/ui/Button'
 import { Card } from '../../components/ui/Card'
 import DataTable from '../../components/ui/DataTable'
@@ -398,7 +406,16 @@ export default function CaseDetailPage() {
                 <span className="capitalize">{item.my_role}</span>
               </p>
             </div>
-            {item.my_role === 'owner' && <ArchiveControl item={item} />}
+                         <div className="flex flex-wrap items-center gap-3">
+              <Link
+                to={`/cases/${item.id}/evidence`}
+                className="inline-flex items-center gap-2 rounded-lg border border-line bg-ink-800 px-4 py-2 text-sm font-medium text-fg hover:bg-ink-700"
+              >
+                <FileText className="h-4 w-4" aria-hidden="true" />
+                Evidence
+              </Link>
+              {item.my_role === 'owner' && <ArchiveControl item={item} />}
+            </div>
           </div>
 
           <OverviewCard key={item.updated_at} item={item} />

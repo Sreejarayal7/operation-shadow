@@ -11,6 +11,7 @@ import CaseDetailPage from './features/cases/CaseDetailPage'
 import CasesPage from './features/cases/CasesPage'
 import ComponentTestPage from './features/dashboard/ComponentTestPage'
 import DashboardPage from './features/dashboard/DashboardPage'
+import EvidencePage from './features/evidence/EvidencePage'
 import { queryClient } from './lib/queryClient'
 
 function Placeholder({ title }: { title: string }) {
@@ -52,6 +53,7 @@ export default function App() {
                   <Route index element={<DashboardPage />} />
                   <Route path="cases" element={<CasesPage />} />
                   <Route path="cases/:caseId" element={<CaseDetailPage />} />
+                  <Route path="cases/:caseId/evidence" element={<EvidencePage />} />
                   <Route path="test" element={<ComponentTestPage />} />
                   {placeholderPages.map(({ path, title }) => (
                     <Route key={path} path={path} element={<Placeholder title={title} />} />
