@@ -24,18 +24,27 @@ export default function Dialog({
   footer,
 }: DialogProps) {
   const panelRef = useRef<HTMLDivElement>(null)
+  // Keep the latest onClose in a ref, so the effect below runs only when the dialog opens or closes.
+  const onCloseRef = useRef(onClose)
+
+  useEffect(() => {
+    onCloseRef.current = onClose
+  })
 
   useEffect(() => {
     if (!open) return
 
     const previouslyFocused = document.activeElement as HTMLElement | null
     const panel = panelRef.current
-    const focusable = panel?.querySelectorAll<HTMLElement>(FOCUSABLE)
-    focusable?.[0]?.focus()
+
+    // Start in the first form field if there is one, otherwise the first control.
+    const firstField = panel?.querySelector<HTMLElement>('input, textarea, select')
+    const firstControl = panel?.querySelector<HTMLElement>(FOCUSABLE)
+    ;(firstField ?? firstControl)?.focus()
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') {
-        onClose()
+        onCloseRef.current()
         return
       }
       if (event.key !== 'Tab' || !panel) return
@@ -59,7 +68,7 @@ export default function Dialog({
       document.removeEventListener('keydown', handleKeyDown)
       previouslyFocused?.focus()
     }
-  }, [open, onClose])
+  }, [open])
 
   return (
     <AnimatePresence>

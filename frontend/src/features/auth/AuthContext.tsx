@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import type { ReactNode } from 'react'
 import { api, refreshSession, setAccessToken } from '../../lib/api'
 import type { TokenResponse, User } from '../../lib/api'
+import { queryClient } from '../../lib/queryClient'
 
 type Status = 'loading' | 'authenticated' | 'anonymous'
 
@@ -39,6 +40,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const login = useCallback(async (email: string, password: string) => {
     const { data } = await api.post<TokenResponse>('/auth/login', { email, password })
+    queryClient.clear() // never show a previous user's cached data
     setAccessToken(data.access_token)
     setUser(data.user)
     setStatus('authenticated')
@@ -57,6 +59,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       await api.post('/auth/logout')
     } finally {
       // Even if the request fails, forget the session on this device.
+      queryClient.clear()
       setAccessToken(null)
       setUser(null)
       setStatus('anonymous')

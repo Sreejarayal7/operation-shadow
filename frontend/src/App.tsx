@@ -1,3 +1,4 @@
+import { QueryClientProvider } from '@tanstack/react-query'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { Construction } from 'lucide-react'
 import AppLayout from './components/layout/AppLayout'
@@ -6,8 +7,11 @@ import { ToastProvider } from './components/ui/Toast'
 import { AuthProvider } from './features/auth/AuthContext'
 import AuthPage from './features/auth/AuthPage'
 import { ProtectedRoute, PublicOnlyRoute } from './features/auth/RouteGuards'
+import CaseDetailPage from './features/cases/CaseDetailPage'
+import CasesPage from './features/cases/CasesPage'
 import ComponentTestPage from './features/dashboard/ComponentTestPage'
 import DashboardPage from './features/dashboard/DashboardPage'
+import { queryClient } from './lib/queryClient'
 
 function Placeholder({ title }: { title: string }) {
   return (
@@ -23,7 +27,6 @@ function Placeholder({ title }: { title: string }) {
 }
 
 const placeholderPages = [
-  { path: 'cases', title: 'Cases' },
   { path: 'evidence', title: 'Evidence' },
   { path: 'entities', title: 'Entities' },
   { path: 'graph', title: 'Relationship Graph' },
@@ -37,24 +40,28 @@ const placeholderPages = [
 export default function App() {
   return (
     <ToastProvider>
-      <AuthProvider>
-        <BrowserRouter>
-          <Routes>
-            <Route element={<PublicOnlyRoute />}>
-              <Route path="/login" element={<AuthPage />} />
-            </Route>
-            <Route element={<ProtectedRoute />}>
-              <Route element={<AppLayout />}>
-                <Route index element={<DashboardPage />} />
-                <Route path="test" element={<ComponentTestPage />} />
-                {placeholderPages.map(({ path, title }) => (
-                  <Route key={path} path={path} element={<Placeholder title={title} />} />
-                ))}
+      <QueryClientProvider client={queryClient}>
+        <AuthProvider>
+          <BrowserRouter>
+            <Routes>
+              <Route element={<PublicOnlyRoute />}>
+                <Route path="/login" element={<AuthPage />} />
               </Route>
-            </Route>
-          </Routes>
-        </BrowserRouter>
-      </AuthProvider>
+              <Route element={<ProtectedRoute />}>
+                <Route element={<AppLayout />}>
+                  <Route index element={<DashboardPage />} />
+                  <Route path="cases" element={<CasesPage />} />
+                  <Route path="cases/:caseId" element={<CaseDetailPage />} />
+                  <Route path="test" element={<ComponentTestPage />} />
+                  {placeholderPages.map(({ path, title }) => (
+                    <Route key={path} path={path} element={<Placeholder title={title} />} />
+                  ))}
+                </Route>
+              </Route>
+            </Routes>
+          </BrowserRouter>
+        </AuthProvider>
+      </QueryClientProvider>
     </ToastProvider>
   )
 }
