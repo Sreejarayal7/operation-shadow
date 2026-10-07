@@ -16,6 +16,8 @@ class Settings(BaseSettings):
     # Must be True in production so the refresh cookie is only sent over HTTPS.
     cookie_secure: bool = False
     cors_origins: str = "http://localhost:5173"
+    # Run entity extraction in the background after evidence is added or edited.
+    auto_process: bool = True
 
     @property
     def cors_origin_list(self) -> list[str]:

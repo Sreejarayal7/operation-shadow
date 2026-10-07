@@ -2,7 +2,19 @@ import uuid
 from pathlib import Path
 from typing import Literal
 
-from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Response, UploadFile, status
+from fastapi import (
+    APIRouter,
+    BackgroundTasks,
+    Depends,
+    File,
+    Form,
+    HTTPException,
+    Query,
+    Response,
+    UploadFile,
+    status,
+)
+from sqlalchemy import update as sql_update  # not "update": a route below uses that name
 from sqlalchemy.orm import Session
 
 from app.core.deps import get_current_user
@@ -17,6 +29,7 @@ from app.schemas.evidence import (
     EvidenceUpdate,
 )
 from app.services.access_service import require_case_role
+from app.services.audit_service import record_event
 from app.services.case_service import get_case
 from app.services.evidence_service import (
     InvalidEvidenceChange,
@@ -26,6 +39,7 @@ from app.services.evidence_service import (
     list_evidence,
     update_evidence,
 )
+from app.services.job_runner import schedule_processing
 from app.services.upload_service import (
     MAX_UPLOAD_BYTES,
     UploadRejected,
@@ -63,17 +77,21 @@ def _get_or_404(db: Session, case_id: uuid.UUID, evidence_id: uuid.UUID) -> Evid
 def create(
     case_id: uuid.UUID,
     body: EvidenceCreate,
+    background_tasks: BackgroundTasks,
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
     require_case_role(db, current_user, case_id, "analyst")
     _ensure_case_writable(db, case_id)
-    return _out(create_evidence(db, current_user.id, case_id, body))
+    evidence = create_evidence(db, current_user.id, case_id, body)
+    schedule_processing(background_tasks, evidence.id)
+    return _out(evidence)
 
 
 @router.post("/upload", response_model=EvidenceOut, status_code=status.HTTP_201_CREATED)
 def upload(
     case_id: uuid.UUID,
+    background_tasks: BackgroundTasks,
     evidence_type: Literal["incident_report", "witness_statement"] = Form(...),
     title: str | None = Form(default=None, max_length=300),
     file: UploadFile = File(...),
@@ -97,6 +115,7 @@ def upload(
     evidence = create_uploaded_evidence(
         db, current_user.id, case_id, evidence_type, final_title[:300], extracted, data
     )
+    schedule_processing(background_tasks, evidence.id)
     return _out(evidence)
 
 
@@ -136,6 +155,7 @@ def update(
     case_id: uuid.UUID,
     evidence_id: uuid.UUID,
     body: EvidenceUpdate,
+    background_tasks: BackgroundTasks,
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
@@ -146,6 +166,45 @@ def update(
         evidence = update_evidence(db, current_user.id, evidence, body.model_dump(exclude_unset=True))
     except InvalidEvidenceChange as error:
         raise HTTPException(status_code=422, detail=error.message)
+    if evidence.status == "queued":  # the content changed, so process it again
+        schedule_processing(background_tasks, evidence.id)
+    return _out(evidence)
+
+
+@router.post("/{evidence_id}/process", response_model=EvidenceOut, status_code=status.HTTP_202_ACCEPTED)
+def reprocess(
+    case_id: uuid.UUID,
+    evidence_id: uuid.UUID,
+    background_tasks: BackgroundTasks,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Ask for an item to be processed again (for example after a failure)."""
+    require_case_role(db, current_user, case_id, "analyst")
+    _ensure_case_writable(db, case_id)
+    evidence = _get_or_404(db, case_id, evidence_id)
+
+    changed = db.execute(
+        sql_update(Evidence)
+        .where(Evidence.id == evidence.id, Evidence.status != "processing")
+        .values(status="queued", processing_error=None, updated_at=Evidence.updated_at)
+        .returning(Evidence.id)
+    ).scalar_one_or_none()
+    if changed is None:
+        db.rollback()
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="This item is already being processed.")
+    record_event(
+        db,
+        "evidence.reprocess_requested",
+        user_id=current_user.id,
+        target_type="evidence",
+        target_id=evidence.id,
+        detail={"case_id": str(case_id)},
+        commit=False,
+    )
+    db.commit()
+    db.refresh(evidence)
+    schedule_processing(background_tasks, evidence.id)
     return _out(evidence)
 
 

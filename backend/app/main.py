@@ -1,4 +1,6 @@
+import asyncio
 import logging
+from contextlib import asynccontextmanager
 
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -9,12 +11,24 @@ from sqlalchemy.orm import Session
 from app.core.config import get_settings
 from app.db.session import get_db
 from app.routers import auth, cases, evidence, members
+from app.services.job_runner import process_all_queued
 
 logger = logging.getLogger("operation_shadow")
 
 settings = get_settings()
 
-app = FastAPI(title="Operation Shadow API")
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    startup_task = None
+    if settings.auto_process:
+        # Recover and process queued evidence without delaying startup.
+        startup_task = asyncio.create_task(asyncio.to_thread(process_all_queued))
+    yield
+    del startup_task
+
+
+app = FastAPI(title="Operation Shadow API", lifespan=lifespan)
 
 # Only the origins listed in CORS_ORIGINS (.env) may call this API from a browser.
 app.add_middleware(
