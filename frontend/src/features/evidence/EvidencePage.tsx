@@ -26,7 +26,12 @@ const columns: Column<EvidenceItem>[] = [
     header: 'Evidence',
     render: (row) => (
       <div>
-        <p className="font-medium text-fg">{row.title}</p>
+        <Link
+          to={`/cases/${row.case_id}/evidence/${row.id}`}
+          className="font-medium text-fg hover:text-cyan-accent hover:underline"
+        >
+          {row.title}
+        </Link>
         <p className="text-xs text-fg-muted">
           {row.source === 'upload' && row.original_filename
             ? `Uploaded: ${row.original_filename}`
@@ -74,6 +79,11 @@ export default function EvidencePage() {
       }),
     enabled: caseId !== '' && caseQuery.isSuccess,
     placeholderData: keepPreviousData,
+    // Check again every 3 seconds while any item is waiting or being processed.
+    refetchInterval: (query) =>
+      query.state.data?.items.some((item) => item.status === 'queued' || item.status === 'processing')
+        ? 3000
+        : false,
   })
 
   const notFound =
