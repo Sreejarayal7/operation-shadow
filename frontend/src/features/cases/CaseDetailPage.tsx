@@ -8,6 +8,7 @@ import {
   ArchiveRestore,
   ArrowLeft,
   FileText,
+  ClipboardCheck,
   FolderX,
   Trash2,
   UserPlus,
@@ -413,6 +414,13 @@ export default function CaseDetailPage() {
               >
                 <FileText className="h-4 w-4" aria-hidden="true" />
                 Evidence
+              </Link>
+                            <Link
+                to={`/cases/${item.id}/review`}
+                className="inline-flex items-center gap-2 rounded-lg border border-line bg-ink-800 px-4 py-2 text-sm font-medium text-fg hover:bg-ink-700"
+              >
+                <ClipboardCheck className="h-4 w-4" aria-hidden="true" />
+                Review
               </Link>
               {item.my_role === 'owner' && <ArchiveControl item={item} />}
             </div>

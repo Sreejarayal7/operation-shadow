@@ -7,12 +7,21 @@ export type EvidenceType =
   | 'location_sighting'
 export type EvidenceStatus = 'queued' | 'processing' | 'processed' | 'failed'
 export type TimeCertainty = 'exact' | 'approximate' | 'unknown'
+export type EntityType = 'PERSON' | 'LOCATION' | 'ORG' | 'PHONE' | 'VEHICLE'
 
 export const EVIDENCE_TYPE_LABELS: Record<EvidenceType, string> = {
   incident_report: 'Incident report',
   witness_statement: 'Witness statement',
   vehicle_sighting: 'Vehicle sighting',
   location_sighting: 'Location sighting',
+}
+
+export const ENTITY_TYPE_LABELS: Record<EntityType, string> = {
+  PERSON: 'Person',
+  LOCATION: 'Location',
+  ORG: 'Organisation',
+  PHONE: 'Phone',
+  VEHICLE: 'Vehicle',
 }
 
 export interface EvidenceItem {
@@ -68,6 +77,23 @@ export interface EvidenceChanges {
   location_text?: string | null
 }
 
+export interface Mention {
+  id: string
+  entity_id: string
+  entity_type: EntityType
+  surface_text: string
+  normalized_value: string
+  start_char: number | null
+  end_char: number | null
+  extractor: 'spacy' | 'rule' | 'structured'
+  extractor_confidence: number | null
+}
+
+export interface MentionList {
+  evidence_status: EvidenceStatus
+  items: Mention[]
+}
+
 const base = (caseId: string) => `/cases/${caseId}/evidence`
 
 export async function fetchEvidenceList(
@@ -119,4 +145,14 @@ export async function updateEvidence(
 
 export async function deleteEvidence(caseId: string, evidenceId: string): Promise<void> {
   await api.delete(`${base(caseId)}/${evidenceId}`)
+}
+
+export async function fetchMentions(caseId: string, evidenceId: string): Promise<MentionList> {
+  const { data } = await api.get<MentionList>(`${base(caseId)}/${evidenceId}/mentions`)
+  return data
+}
+
+export async function reprocessEvidence(caseId: string, evidenceId: string): Promise<EvidenceItem> {
+  const { data } = await api.post<EvidenceItem>(`${base(caseId)}/${evidenceId}/process`)
+  return data
 }

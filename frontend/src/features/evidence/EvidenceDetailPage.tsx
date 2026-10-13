@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { FormEvent } from 'react'
+import type { FormEvent, ReactNode } from 'react'
 import axios from 'axios'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, useNavigate, useParams } from 'react-router-dom'
@@ -16,6 +16,7 @@ import { deleteEvidence, fetchEvidence, updateEvidence } from '../../lib/evidenc
 import type { EvidenceChanges, EvidenceItem } from '../../lib/evidence'
 import { formatDateTime } from '../../lib/format'
 import { EventTime, EvidenceStatusBadge, EvidenceTypeLabel } from './EvidenceBadges'
+import ExtractionCard from './ExtractionCard'
 
 const FIELD_CLASS =
   'w-full rounded-lg border border-line bg-ink-900 px-3 py-2 text-sm text-fg focus:outline-2 focus:outline-cyan-accent'
@@ -44,7 +45,7 @@ function toLocalInput(iso: string | null): string {
 }
 
 function DetailsCard({ evidence }: { evidence: EvidenceItem }) {
-  const rows: { label: string; value: React.ReactNode }[] = [
+  const rows: { label: string; value: ReactNode }[] = [
     { label: 'Type', value: <EvidenceTypeLabel type={evidence.evidence_type} /> },
     { label: 'Status', value: <EvidenceStatusBadge status={evidence.status} /> },
     {
@@ -60,7 +61,10 @@ function DetailsCard({ evidence }: { evidence: EvidenceItem }) {
       label: 'Event time',
       value: <EventTime time={evidence.event_time} certainty={evidence.time_certainty} />,
     },
-    { label: 'Location', value: evidence.location_text ?? <span className="italic text-fg-muted">Not recorded</span> },
+    {
+      label: 'Location',
+      value: evidence.location_text ?? <span className="italic text-fg-muted">Not recorded</span>,
+    },
     { label: 'Added', value: formatDateTime(evidence.created_at) },
     { label: 'Last changed', value: formatDateTime(evidence.updated_at) },
     ...Object.entries(evidence.meta).map(([key, value]) => ({
@@ -72,11 +76,6 @@ function DetailsCard({ evidence }: { evidence: EvidenceItem }) {
   return (
     <Card>
       <h2 className="text-base font-semibold">Details</h2>
-      {evidence.status === 'failed' && (
-        <p role="alert" className="mt-3 rounded-lg bg-ink-900 p-3 text-sm text-bad">
-          Processing failed: {evidence.processing_error ?? 'unknown error'}
-        </p>
-      )}
       <dl className="mt-4 grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
         {rows.map((row) => (
           <div key={row.label}>
@@ -85,15 +84,6 @@ function DetailsCard({ evidence }: { evidence: EvidenceItem }) {
           </div>
         ))}
       </dl>
-    </Card>
-  )
-}
-
-function ReadOnlyText({ evidence, label }: { evidence: EvidenceItem; label: string }) {
-  return (
-    <Card>
-      <h2 className="text-base font-semibold">{label}</h2>
-      <p className="mt-3 whitespace-pre-wrap break-words text-sm text-fg">{evidence.raw_text}</p>
     </Card>
   )
 }
@@ -252,6 +242,11 @@ export default function EvidenceDetailPage() {
     queryKey: ['evidence-item', caseId, evidenceId],
     queryFn: () => fetchEvidence(caseId, evidenceId),
     enabled: caseQuery.isSuccess && evidenceId !== '',
+    // Check again every 2 seconds while the item is waiting or being processed.
+    refetchInterval: (query) => {
+      const status = query.state.data?.status
+      return status === 'queued' || status === 'processing' ? 2000 : false
+    },
   })
 
   const deleteMutation = useMutation({
@@ -276,10 +271,10 @@ export default function EvidenceDetailPage() {
 
   const parentCase = caseQuery.data
   const evidence = evidenceQuery.data
-  const canEdit = parentCase !== undefined && parentCase.my_role !== 'viewer' && parentCase.status === 'active'
-  const canDelete = parentCase !== undefined && parentCase.my_role === 'owner' && parentCase.status === 'active'
-  const isTextType =
-    evidence?.evidence_type === 'incident_report' || evidence?.evidence_type === 'witness_statement'
+  const canEdit =
+    parentCase !== undefined && parentCase.my_role !== 'viewer' && parentCase.status === 'active'
+  const canDelete =
+    parentCase !== undefined && parentCase.my_role === 'owner' && parentCase.status === 'active'
 
   return (
     <div className="space-y-6">
@@ -357,17 +352,7 @@ export default function EvidenceDetailPage() {
 
           <DetailsCard evidence={evidence} />
 
-          {canEdit && isTextType ? null : (
-            <ReadOnlyText
-              evidence={evidence}
-              label={isTextType ? 'Text' : 'Text used for analysis'}
-            />
-          )}
-          {!isTextType && (
-            <p className="text-xs text-fg-muted">
-              This text is built from the sighting details, so it cannot be edited directly.
-            </p>
-          )}
+          <ExtractionCard evidence={evidence} canProcess={canEdit} />
 
           {canEdit && <EditForm key={evidence.updated_at} evidence={evidence} />}
 
