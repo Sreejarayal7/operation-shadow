@@ -133,3 +133,29 @@ export async function generateCandidates(caseId: string): Promise<GenerationSumm
   const { data } = await api.post<GenerationSummary>(`${base(caseId)}/generate`)
   return data
 }
+
+export async function decideCandidate(
+  caseId: string,
+  candidateId: string,
+  decision: 'accept' | 'reject',
+  note?: string,
+): Promise<Candidate> {
+  const { data } = await api.post<Candidate>(`${base(caseId)}/${candidateId}/decision`, {
+    decision,
+    confirm: true,
+    note: note || null,
+  })
+  return data
+}
+
+export async function reconsiderCandidate(
+  caseId: string,
+  candidateId: string,
+  note: string,
+): Promise<Candidate> {
+  const { data } = await api.post<Candidate>(`${base(caseId)}/${candidateId}/reconsider`, {
+    confirm: true,
+    note,
+  })
+  return data
+}

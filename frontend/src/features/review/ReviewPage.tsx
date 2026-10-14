@@ -15,6 +15,7 @@ import { ENTITY_TYPE_LABELS } from '../../lib/evidence'
 import type { EntityType } from '../../lib/evidence'
 import { StatusBadge } from '../cases/CasesPage'
 import CandidateDetailPanel, { CandidateStatusBadge } from './CandidateDetailPanel'
+import DecisionPanel from './DecisionPanel'
 
 const PAGE_SIZE = 15
 const FIELD_CLASS =
@@ -149,7 +150,7 @@ export default function ReviewPage() {
           <p role="note" className="rounded-lg bg-ink-900 p-3 text-sm text-fg-muted">
             These are suggestions for human review. A score shows how similar two pieces of text are.
             It is not the chance that they are the same person or thing, and it is not evidence of
-            identity or wrongdoing. Nothing here is merged or confirmed automatically.
+            identity or wrongdoing. Nothing here is merged or confirmed until an analyst decides.
           </p>
 
           <div className="grid gap-6 lg:grid-cols-[22rem_1fr]">
@@ -297,7 +298,15 @@ export default function ReviewPage() {
 
             <section aria-label="Suggestion details">
               {selectedId ? (
-                <CandidateDetailPanel key={selectedId} caseId={caseId} candidateId={selectedId} />
+                <div className="space-y-6">
+                  <CandidateDetailPanel key={selectedId} caseId={caseId} candidateId={selectedId} />
+                  <DecisionPanel
+                    key={`decision-${selectedId}`}
+                    caseId={caseId}
+                    candidateId={selectedId}
+                    canDecide={canGenerate}
+                  />
+                </div>
               ) : (
                 <EmptyState
                   icon={ClipboardCheck}
