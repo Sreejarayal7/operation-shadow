@@ -10,7 +10,7 @@ from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
 from app.db.session import get_db
-from app.routers import auth, candidates, cases, evidence, members, mentions
+from app.routers import auth, candidates, cases, decisions, evidence, members, mentions
 from app.services.job_runner import process_all_queued
 
 logger = logging.getLogger("operation_shadow")
@@ -45,6 +45,7 @@ app.include_router(members.router)
 app.include_router(evidence.router)
 app.include_router(mentions.router)
 app.include_router(candidates.router)
+app.include_router(decisions.router)
 
 
 @app.get("/health")
