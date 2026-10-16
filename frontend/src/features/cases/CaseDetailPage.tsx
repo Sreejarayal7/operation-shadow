@@ -10,6 +10,7 @@ import {
   FileText,
   ClipboardCheck,
   FolderX,
+  Clock,
   Network,
   Trash2,
   UserPlus,
@@ -429,6 +430,13 @@ export default function CaseDetailPage() {
               >
                 <Network className="h-4 w-4" aria-hidden="true" />
                 Graph
+              </Link>
+                            <Link
+                to={`/cases/${item.id}/timeline`}
+                className="inline-flex items-center gap-2 rounded-lg border border-line bg-ink-800 px-4 py-2 text-sm font-medium text-fg hover:bg-ink-700"
+              >
+                <Clock className="h-4 w-4" aria-hidden="true" />
+                Timeline
               </Link>
               {item.my_role === 'owner' && <ArchiveControl item={item} />}
             </div>
