@@ -20,6 +20,7 @@ from app.routers import (
     graph,
     members,
     mentions,
+    timeline,
 )
 from app.services.job_runner import process_all_queued
 
@@ -58,6 +59,7 @@ app.include_router(candidates.router)
 app.include_router(decisions.router)
 app.include_router(graph.router)
 app.include_router(entities.router)
+app.include_router(timeline.router)
 
 
 @app.get("/health")
