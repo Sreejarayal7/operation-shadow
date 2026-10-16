@@ -10,6 +10,7 @@ import {
   FileText,
   ClipboardCheck,
   FolderX,
+  Network,
   Trash2,
   UserPlus,
 } from 'lucide-react'
@@ -421,6 +422,13 @@ export default function CaseDetailPage() {
               >
                 <ClipboardCheck className="h-4 w-4" aria-hidden="true" />
                 Review
+              </Link>
+                            <Link
+                to={`/cases/${item.id}/graph`}
+                className="inline-flex items-center gap-2 rounded-lg border border-line bg-ink-800 px-4 py-2 text-sm font-medium text-fg hover:bg-ink-700"
+              >
+                <Network className="h-4 w-4" aria-hidden="true" />
+                Graph
               </Link>
               {item.my_role === 'owner' && <ArchiveControl item={item} />}
             </div>
