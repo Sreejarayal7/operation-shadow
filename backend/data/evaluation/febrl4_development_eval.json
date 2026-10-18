@@ -1,0 +1,371 @@
+{
+  "split": "development",
+  "records_per_file": 1500,
+  "true_pairs": 1500,
+  "possible_pairs": 2250000,
+  "blocked_pairs": 31306,
+  "blocking_passes": [
+    "same date of birth",
+    "same postcode",
+    "same first 3 letters of surname",
+    "same first 3 letters of given name"
+  ],
+  "engine_config_version": "v1",
+  "engine_default_threshold": 0.8,
+  "exact": {
+    "exact full name": {
+      "tp": 711,
+      "fp": 20,
+      "fn": 789,
+      "tn": 2248480,
+      "precision": 0.9726,
+      "recall": 0.474,
+      "f1": 0.6374
+    },
+    "exact full name + date of birth": {
+      "tp": 638,
+      "fp": 0,
+      "fn": 862,
+      "tn": 2248500,
+      "precision": 1.0,
+      "recall": 0.4253,
+      "f1": 0.5968
+    }
+  },
+  "sweeps": {
+    "fuzzy name only": [
+      {
+        "threshold": 0.5,
+        "tp": 1400,
+        "fp": 13718,
+        "fn": 100,
+        "tn": 2234782,
+        "precision": 0.0926,
+        "recall": 0.9333,
+        "f1": 0.1685
+      },
+      {
+        "threshold": 0.55,
+        "tp": 1346,
+        "fp": 7885,
+        "fn": 154,
+        "tn": 2240615,
+        "precision": 0.1458,
+        "recall": 0.8973,
+        "f1": 0.2509
+      },
+      {
+        "threshold": 0.6,
+        "tp": 1308,
+        "fp": 4825,
+        "fn": 192,
+        "tn": 2243675,
+        "precision": 0.2133,
+        "recall": 0.872,
+        "f1": 0.3427
+      },
+      {
+        "threshold": 0.65,
+        "tp": 1262,
+        "fp": 1953,
+        "fn": 238,
+        "tn": 2246547,
+        "precision": 0.3925,
+        "recall": 0.8413,
+        "f1": 0.5353
+      },
+      {
+        "threshold": 0.7,
+        "tp": 1243,
+        "fp": 824,
+        "fn": 257,
+        "tn": 2247676,
+        "precision": 0.6014,
+        "recall": 0.8287,
+        "f1": 0.6969
+      },
+      {
+        "threshold": 0.75,
+        "tp": 1238,
+        "fp": 365,
+        "fn": 262,
+        "tn": 2248135,
+        "precision": 0.7723,
+        "recall": 0.8253,
+        "f1": 0.7979
+      },
+      {
+        "threshold": 0.8,
+        "tp": 1229,
+        "fp": 131,
+        "fn": 271,
+        "tn": 2248369,
+        "precision": 0.9037,
+        "recall": 0.8193,
+        "f1": 0.8594
+      },
+      {
+        "threshold": 0.85,
+        "tp": 1195,
+        "fp": 56,
+        "fn": 305,
+        "tn": 2248444,
+        "precision": 0.9552,
+        "recall": 0.7967,
+        "f1": 0.8688
+      },
+      {
+        "threshold": 0.9,
+        "tp": 1150,
+        "fp": 45,
+        "fn": 350,
+        "tn": 2248455,
+        "precision": 0.9623,
+        "recall": 0.7667,
+        "f1": 0.8534
+      },
+      {
+        "threshold": 0.95,
+        "tp": 803,
+        "fp": 24,
+        "fn": 697,
+        "tn": 2248476,
+        "precision": 0.971,
+        "recall": 0.5353,
+        "f1": 0.6902
+      }
+    ],
+    "full weighted engine": [
+      {
+        "threshold": 0.5,
+        "tp": 1483,
+        "fp": 3402,
+        "fn": 17,
+        "tn": 2245098,
+        "precision": 0.3036,
+        "recall": 0.9887,
+        "f1": 0.4645
+      },
+      {
+        "threshold": 0.55,
+        "tp": 1474,
+        "fp": 957,
+        "fn": 26,
+        "tn": 2247543,
+        "precision": 0.6063,
+        "recall": 0.9827,
+        "f1": 0.7499
+      },
+      {
+        "threshold": 0.6,
+        "tp": 1456,
+        "fp": 226,
+        "fn": 44,
+        "tn": 2248274,
+        "precision": 0.8656,
+        "recall": 0.9707,
+        "f1": 0.9151
+      },
+      {
+        "threshold": 0.65,
+        "tp": 1420,
+        "fp": 64,
+        "fn": 80,
+        "tn": 2248436,
+        "precision": 0.9569,
+        "recall": 0.9467,
+        "f1": 0.9517
+      },
+      {
+        "threshold": 0.7,
+        "tp": 1365,
+        "fp": 22,
+        "fn": 135,
+        "tn": 2248478,
+        "precision": 0.9841,
+        "recall": 0.91,
+        "f1": 0.9456
+      },
+      {
+        "threshold": 0.75,
+        "tp": 1296,
+        "fp": 6,
+        "fn": 204,
+        "tn": 2248494,
+        "precision": 0.9954,
+        "recall": 0.864,
+        "f1": 0.9251
+      },
+      {
+        "threshold": 0.8,
+        "tp": 1244,
+        "fp": 1,
+        "fn": 256,
+        "tn": 2248499,
+        "precision": 0.9992,
+        "recall": 0.8293,
+        "f1": 0.9064
+      },
+      {
+        "threshold": 0.85,
+        "tp": 1212,
+        "fp": 1,
+        "fn": 288,
+        "tn": 2248499,
+        "precision": 0.9992,
+        "recall": 0.808,
+        "f1": 0.8935
+      },
+      {
+        "threshold": 0.9,
+        "tp": 1125,
+        "fp": 0,
+        "fn": 375,
+        "tn": 2248500,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571
+      },
+      {
+        "threshold": 0.95,
+        "tp": 919,
+        "fp": 0,
+        "fn": 581,
+        "tn": 2248500,
+        "precision": 1.0,
+        "recall": 0.6127,
+        "f1": 0.7598
+      }
+    ]
+  },
+  "best_by_f1": {
+    "fuzzy name only": {
+      "threshold": 0.85,
+      "tp": 1195,
+      "fp": 56,
+      "fn": 305,
+      "tn": 2248444,
+      "precision": 0.9552,
+      "recall": 0.7967,
+      "f1": 0.8688
+    },
+    "full weighted engine": {
+      "threshold": 0.65,
+      "tp": 1420,
+      "fp": 64,
+      "fn": 80,
+      "tn": 2248436,
+      "precision": 0.9569,
+      "recall": 0.9467,
+      "f1": 0.9517
+    }
+  },
+  "examples": {
+    "false_positives": [
+      {
+        "score": 0.8562,
+        "blocked": true,
+        "a": "william | matthews | 1998-11-06 | 2146 | andergrove",
+        "b": "william | matthews | - | 2143 | hughes"
+      }
+    ],
+    "false_negatives": [
+      {
+        "score": null,
+        "blocked": false,
+        "a": "natalia | streich | 1925-05-21 | 3138 | oak park",
+        "b": "masobn | natalia | - | 3134 | oak park"
+      },
+      {
+        "score": null,
+        "blocked": false,
+        "a": "adam | vaszocz | 1988-11-13 | 3135 | gravesend",
+        "b": "vaszocz | adam | - | 3153 | graveesnd"
+      },
+      {
+        "score": 0.375,
+        "blocked": true,
+        "a": "- | kowald | 1944-01-26 | 2016 | greenwood",
+        "b": "- | clarke | 1944-01-26 | 2061 | greenwood"
+      },
+      {
+        "score": 0.4,
+        "blocked": true,
+        "a": "ava | - | 1906-11-13 | 2323 | harris park",
+        "b": "phoebe | - | 1906-11-13 | 2323 | harris park"
+      },
+      {
+        "score": 0.4137,
+        "blocked": true,
+        "a": "seth | sherriff | 1932-03-10 | 2153 | the entrance",
+        "b": "seth | donaldson | - | 2153 | camperdown"
+      },
+      {
+        "score": 0.425,
+        "blocked": true,
+        "a": "holly | webb | 1979-05-26 | 3149 | wahroonga",
+        "b": "haklra | hokly | 1972-12-09 | 3149 | wahroonga"
+      },
+      {
+        "score": 0.44,
+        "blocked": true,
+        "a": "phoebe | pinny | 1973-05-18 | 2110 | stoneville",
+        "b": "mia | neeb | 1973-05-18 | 2110 | stonevlile"
+      },
+      {
+        "score": 0.4489,
+        "blocked": true,
+        "a": "mitchell | noyce | 1966-09-01 | 2540 | -",
+        "b": "- | noyce | - | 2540 | -"
+      },
+      {
+        "score": 0.455,
+        "blocked": true,
+        "a": "taliah | morrison | 1909-08-28 | 6714 | dover",
+        "b": "samantha | nguyen | 1909-08-28 | 6774 | dover"
+      },
+      {
+        "score": 0.4583,
+        "blocked": true,
+        "a": "mitchell | havelberg | 1948-05-10 | 2750 | barwon heads",
+        "b": "haveobferg | emiily | 1948-05-10 | 2750 | barwo nheads"
+      },
+      {
+        "score": 0.4622,
+        "blocked": true,
+        "a": "ruby | beattie | 1940-03-03 | 3021 | bayonet head",
+        "b": "shepherd | nicholas | 1940-03-03 | 3021 | bayonethhead"
+      },
+      {
+        "score": 0.4857,
+        "blocked": true,
+        "a": "- | webb | 1943-02-07 | 4114 | narooma",
+        "b": "- | georhe | 1943-02-07 | 4114 | naroomj"
+      },
+      {
+        "score": 0.4857,
+        "blocked": true,
+        "a": "chelsie | - | 1916-10-17 | 4070 | eastwood",
+        "b": "riley | - | 1916-10-17 | 4070 | eastwood"
+      },
+      {
+        "score": 0.4857,
+        "blocked": true,
+        "a": "sienna | manskey | 1907-11-12 | 5108 | plympton south",
+        "b": "mansk ey | john | 1907-11-12 | 5108 | plympton south"
+      },
+      {
+        "score": 0.4923,
+        "blocked": true,
+        "a": "isaac | hoffman | 1945-02-20 | 2289 | burleigh heads",
+        "b": "evan | - | 1945-02-20 | 2289 | burleigh heads"
+      }
+    ]
+  },
+  "notes": [
+    "Each pair is scored on its own (not a one-to-one assignment).",
+    "True pairs that blocking did not produce count as false negatives.",
+    "soc_sec_id is not used.",
+    "Febrl4 is synthetic, so these numbers describe a benchmark, not real casework."
+  ]
+}

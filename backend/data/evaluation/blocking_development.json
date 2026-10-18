@@ -1,0 +1,50 @@
+{
+  "split": "development",
+  "passes": [
+    "same date of birth",
+    "same postcode",
+    "same first 3 letters of surname",
+    "same first 3 letters of given name"
+  ],
+  "possible_pairs": 2250000,
+  "true_pairs": 1500,
+  "each_pass": {
+    "same date of birth": {
+      "pairs": 1403,
+      "true_pairs_found": 1356,
+      "pair_completeness": 0.904,
+      "reduction_ratio": 0.9994
+    },
+    "same postcode": {
+      "pairs": 3516,
+      "true_pairs_found": 1280,
+      "pair_completeness": 0.8533,
+      "reduction_ratio": 0.9984
+    },
+    "same first 3 letters of surname": {
+      "pairs": 13740,
+      "true_pairs_found": 1253,
+      "pair_completeness": 0.8353,
+      "reduction_ratio": 0.9939
+    },
+    "same first 3 letters of given name": {
+      "pairs": 16346,
+      "true_pairs_found": 1169,
+      "pair_completeness": 0.7793,
+      "reduction_ratio": 0.9927
+    }
+  },
+  "combined": {
+    "pairs": 31306,
+    "pairs_per_record_in_A": 20.9,
+    "true_pairs_found": 1498,
+    "true_pairs_missed": 2,
+    "pair_completeness": 0.9987,
+    "reduction_ratio": 0.9861,
+    "missed_pairs_with_a_missing_field": {
+      "date of birth missing or invalid on either side": 2,
+      "given name missing on either side": 0,
+      "surname missing on either side": 0
+    }
+  }
+}

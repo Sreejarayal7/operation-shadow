@@ -4,6 +4,7 @@ from app.models.audit_event import AuditEvent
 from app.models.candidate_link import CandidateLink
 from app.models.case import Case
 from app.models.case_member import CaseMember
+from app.models.dataset import Dataset, DatasetRecord, EvaluationRun, ImportRun
 from app.models.entity import Entity
 from app.models.entity_mention import EntityMention
 from app.models.evidence import Evidence
@@ -16,9 +17,13 @@ __all__ = [
     "CandidateLink",
     "Case",
     "CaseMember",
+    "Dataset",
+    "DatasetRecord",
     "Entity",
     "EntityMention",
+    "EvaluationRun",
     "Evidence",
+    "ImportRun",
     "RefreshToken",
     "Relationship",
     "User",

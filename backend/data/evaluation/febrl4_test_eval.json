@@ -1,0 +1,542 @@
+{
+  "split": "test",
+  "records_per_file": 3500,
+  "true_pairs": 3500,
+  "possible_pairs": 12250000,
+  "blocked_pairs": 158199,
+  "blocking_pair_completeness": 0.9989,
+  "blocking_passes": [
+    "same date of birth",
+    "same postcode",
+    "same first 3 letters of surname",
+    "same first 3 letters of given name"
+  ],
+  "frozen_before_testing": {
+    "full weighted engine @ 0.80 (app default)": {
+      "method": "full",
+      "threshold": 0.8
+    },
+    "full weighted engine @ 0.65 (best F1 on development)": {
+      "method": "full",
+      "threshold": 0.65
+    },
+    "fuzzy name only @ 0.85 (best F1 on development)": {
+      "method": "name",
+      "threshold": 0.85
+    }
+  },
+  "exact": {
+    "exact full name": {
+      "tp": 1620,
+      "fp": 107,
+      "fn": 1880,
+      "tn": 12246393,
+      "precision": 0.938,
+      "recall": 0.4629,
+      "f1": 0.6199
+    },
+    "exact full name + date of birth": {
+      "tp": 1441,
+      "fp": 0,
+      "fn": 2059,
+      "tn": 12246500,
+      "precision": 1.0,
+      "recall": 0.4117,
+      "f1": 0.5833
+    }
+  },
+  "frozen_results": {
+    "full weighted engine @ 0.80 (app default)": {
+      "threshold": 0.8,
+      "tp": 2925,
+      "fp": 8,
+      "fn": 575,
+      "tn": 12246492,
+      "precision": 0.9973,
+      "recall": 0.8357,
+      "f1": 0.9094
+    },
+    "full weighted engine @ 0.65 (best F1 on development)": {
+      "threshold": 0.65,
+      "tp": 3342,
+      "fp": 368,
+      "fn": 158,
+      "tn": 12246132,
+      "precision": 0.9008,
+      "recall": 0.9549,
+      "f1": 0.927
+    },
+    "fuzzy name only @ 0.85 (best F1 on development)": {
+      "threshold": 0.85,
+      "tp": 2791,
+      "fp": 326,
+      "fn": 709,
+      "tn": 12246174,
+      "precision": 0.8954,
+      "recall": 0.7974,
+      "f1": 0.8436
+    }
+  },
+  "curve_descriptive_only": {
+    "full weighted engine": [
+      {
+        "threshold": 0.5,
+        "tp": 3469,
+        "fp": 19119,
+        "fn": 31,
+        "tn": 12227381,
+        "precision": 0.1536,
+        "recall": 0.9911,
+        "f1": 0.2659
+      },
+      {
+        "threshold": 0.55,
+        "tp": 3446,
+        "fp": 5487,
+        "fn": 54,
+        "tn": 12241013,
+        "precision": 0.3858,
+        "recall": 0.9846,
+        "f1": 0.5543
+      },
+      {
+        "threshold": 0.6,
+        "tp": 3404,
+        "fp": 1265,
+        "fn": 96,
+        "tn": 12245235,
+        "precision": 0.7291,
+        "recall": 0.9726,
+        "f1": 0.8334
+      },
+      {
+        "threshold": 0.65,
+        "tp": 3342,
+        "fp": 368,
+        "fn": 158,
+        "tn": 12246132,
+        "precision": 0.9008,
+        "recall": 0.9549,
+        "f1": 0.927
+      },
+      {
+        "threshold": 0.7,
+        "tp": 3220,
+        "fp": 162,
+        "fn": 280,
+        "tn": 12246338,
+        "precision": 0.9521,
+        "recall": 0.92,
+        "f1": 0.9358
+      },
+      {
+        "threshold": 0.75,
+        "tp": 3015,
+        "fp": 44,
+        "fn": 485,
+        "tn": 12246456,
+        "precision": 0.9856,
+        "recall": 0.8614,
+        "f1": 0.9193
+      },
+      {
+        "threshold": 0.8,
+        "tp": 2925,
+        "fp": 8,
+        "fn": 575,
+        "tn": 12246492,
+        "precision": 0.9973,
+        "recall": 0.8357,
+        "f1": 0.9094
+      },
+      {
+        "threshold": 0.85,
+        "tp": 2826,
+        "fp": 1,
+        "fn": 674,
+        "tn": 12246499,
+        "precision": 0.9996,
+        "recall": 0.8074,
+        "f1": 0.8933
+      },
+      {
+        "threshold": 0.9,
+        "tp": 2631,
+        "fp": 0,
+        "fn": 869,
+        "tn": 12246500,
+        "precision": 1.0,
+        "recall": 0.7517,
+        "f1": 0.8583
+      },
+      {
+        "threshold": 0.95,
+        "tp": 2045,
+        "fp": 0,
+        "fn": 1455,
+        "tn": 12246500,
+        "precision": 1.0,
+        "recall": 0.5843,
+        "f1": 0.7376
+      }
+    ],
+    "fuzzy name only": [
+      {
+        "threshold": 0.5,
+        "tp": 3293,
+        "fp": 74788,
+        "fn": 207,
+        "tn": 12171712,
+        "precision": 0.0422,
+        "recall": 0.9409,
+        "f1": 0.0807
+      },
+      {
+        "threshold": 0.55,
+        "tp": 3129,
+        "fp": 43318,
+        "fn": 371,
+        "tn": 12203182,
+        "precision": 0.0674,
+        "recall": 0.894,
+        "f1": 0.1253
+      },
+      {
+        "threshold": 0.6,
+        "tp": 3046,
+        "fp": 27529,
+        "fn": 454,
+        "tn": 12218971,
+        "precision": 0.0996,
+        "recall": 0.8703,
+        "f1": 0.1788
+      },
+      {
+        "threshold": 0.65,
+        "tp": 2962,
+        "fp": 10770,
+        "fn": 538,
+        "tn": 12235730,
+        "precision": 0.2157,
+        "recall": 0.8463,
+        "f1": 0.3438
+      },
+      {
+        "threshold": 0.7,
+        "tp": 2918,
+        "fp": 4382,
+        "fn": 582,
+        "tn": 12242118,
+        "precision": 0.3997,
+        "recall": 0.8337,
+        "f1": 0.5404
+      },
+      {
+        "threshold": 0.75,
+        "tp": 2889,
+        "fp": 1802,
+        "fn": 611,
+        "tn": 12244698,
+        "precision": 0.6159,
+        "recall": 0.8254,
+        "f1": 0.7054
+      },
+      {
+        "threshold": 0.8,
+        "tp": 2867,
+        "fp": 668,
+        "fn": 633,
+        "tn": 12245832,
+        "precision": 0.811,
+        "recall": 0.8191,
+        "f1": 0.8151
+      },
+      {
+        "threshold": 0.85,
+        "tp": 2791,
+        "fp": 326,
+        "fn": 709,
+        "tn": 12246174,
+        "precision": 0.8954,
+        "recall": 0.7974,
+        "f1": 0.8436
+      },
+      {
+        "threshold": 0.9,
+        "tp": 2662,
+        "fp": 255,
+        "fn": 838,
+        "tn": 12246245,
+        "precision": 0.9126,
+        "recall": 0.7606,
+        "f1": 0.8297
+      },
+      {
+        "threshold": 0.95,
+        "tp": 1844,
+        "fp": 168,
+        "fn": 1656,
+        "tn": 12246332,
+        "precision": 0.9165,
+        "recall": 0.5269,
+        "f1": 0.6691
+      }
+    ]
+  },
+  "examples_at_0.65": {
+    "false_positives": [
+      {
+        "score": 0.8604,
+        "blocked": true,
+        "a": "charlotte | - | 1908-07-13 | 6210 | frankston",
+        "b": "charlotte | - | - | 2210 | port macpquarie"
+      },
+      {
+        "score": 0.8493,
+        "blocked": true,
+        "a": "hannah | white | - | 2158 | oaklands park",
+        "b": "hannah | white | 1984-01-19 | 2580 | aspendale gardens"
+      },
+      {
+        "score": 0.8438,
+        "blocked": true,
+        "a": "- | camp | 1946-07-23 | 2519 | farrer",
+        "b": "- | camp | - | 2153 | laverton"
+      },
+      {
+        "score": 0.8333,
+        "blocked": true,
+        "a": "alexander | - | 1962-03-24 | 3041 | orange",
+        "b": "alexander | - | - | 3087 | dapta"
+      },
+      {
+        "score": 0.8101,
+        "blocked": true,
+        "a": "- | white | 1926-09-30 | 3102 | maydena",
+        "b": "- | white | - | 2158 | oaklands park"
+      },
+      {
+        "score": 0.8021,
+        "blocked": true,
+        "a": "connor | paine | 1914-03-06 | 3194 | warren",
+        "b": "connor | paine | - | 2065 | regents park"
+      },
+      {
+        "score": 0.8021,
+        "blocked": true,
+        "a": "ellie | green | 1908-04-12 | 4306 | hocking",
+        "b": "ellie | green | - | 6056 | mirboo nnrth"
+      },
+      {
+        "score": 0.8,
+        "blocked": true,
+        "a": "- | webb | 1913-07-15 | 6151 | maryborough",
+        "b": "- | webb | 1947-07-15 | 6166 | helens hill"
+      },
+      {
+        "score": 0.7991,
+        "blocked": true,
+        "a": "benjamin | green | 1981-03-05 | 5115 | clear mountain",
+        "b": "benjamin | green | - | 2905 | reynella"
+      },
+      {
+        "score": 0.795,
+        "blocked": true,
+        "a": "louise | campbell | 1987-12-12 | 2360 | annandale",
+        "b": "louise | campbell | 1993-12-02 | 2066 | king river"
+      },
+      {
+        "score": 0.7941,
+        "blocked": true,
+        "a": "isabelle | campbell | 1982-01-03 | 4811 | port fairy",
+        "b": "isabella | campbell | 1989-05-01 | 2913 | -"
+      },
+      {
+        "score": 0.7937,
+        "blocked": true,
+        "a": "aidan | finlay | 1961-12-26 | 6064 | aitkenvale",
+        "b": "aidan | finlay | - | 2000 | roleystone"
+      },
+      {
+        "score": 0.79,
+        "blocked": true,
+        "a": "jasmine | clarke | 1974-10-20 | 3413 | noble park",
+        "b": "jasmine | clarke | 1976-03-22 | 5608 | noble pzrk"
+      },
+      {
+        "score": 0.7875,
+        "blocked": true,
+        "a": "- | campbell | 1948-04-06 | 2528 | cloverdale",
+        "b": "- | campbell | - | 6030 | carralra"
+      },
+      {
+        "score": 0.7833,
+        "blocked": true,
+        "a": "hannah | coleman | 1927-04-25 | 2754 | hinchinbrook",
+        "b": "hannah | coleman | 1901-04-22 | 2795 | port kembla"
+      },
+      {
+        "score": 0.7833,
+        "blocked": true,
+        "a": "ellie | green | 1908-06-11 | 6056 | mirboo north",
+        "b": "ellie | green | 1908-04-12 | 4306 | hocking"
+      },
+      {
+        "score": 0.7786,
+        "blocked": true,
+        "a": "- | ryan | 1989-02-11 | 2580 | cressy",
+        "b": "- | ryan | 1982-07-18 | 0830 | torquay"
+      },
+      {
+        "score": 0.7778,
+        "blocked": true,
+        "a": "olivia | david | 1921-03-22 | 4035 | -",
+        "b": "olivia | davdi | 1991-09-23 | 4218 | chelsea heights"
+      },
+      {
+        "score": 0.7778,
+        "blocked": true,
+        "a": "isabella | campbell | 1952-04-21 | 4350 | broadmeadows",
+        "b": "isabella | campbell | 1989-05-01 | 2913 | -"
+      },
+      {
+        "score": 0.7778,
+        "blocked": true,
+        "a": "joshua | webb | 1904-02-13 | 6110 | brighton",
+        "b": "joshua | webb | - | 2583 | greenowod"
+      }
+    ],
+    "false_negatives": [
+      {
+        "score": null,
+        "blocked": false,
+        "a": "talyah | hewson | - | 3189 | orange",
+        "b": "gabrielle | patience | - | 3198 | orange"
+      },
+      {
+        "score": null,
+        "blocked": false,
+        "a": "luke | gazzola | 1942-09-29 | 3046 | lakemba",
+        "b": "gazzola | luke | 1959-03-18 | 3036 | lakebma"
+      },
+      {
+        "score": null,
+        "blocked": false,
+        "a": "robert | sheldon | 1930-11-18 | 4650 | cowra",
+        "b": "sheldon | robert | 1900-09-24 | 4659 | cowra"
+      },
+      {
+        "score": null,
+        "blocked": false,
+        "a": "oliver | - | - | 4226 | mosman",
+        "b": "andrwe | - | - | 2426 | mosman"
+      },
+      {
+        "score": 0.3333,
+        "blocked": true,
+        "a": "- | lowry | 1988-09-23 | 4066 | -",
+        "b": "- | manson | 1988-09-23 | 4066 | -"
+      },
+      {
+        "score": 0.3428,
+        "blocked": true,
+        "a": "abbey | gonsalex | 1945-02-24 | 3285 | kellyville",
+        "b": "- | willmot | 1945-02-24 | 3285 | cabramatta"
+      },
+      {
+        "score": 0.3572,
+        "blocked": true,
+        "a": "joel | - | 1915-04-12 | 2548 | thornlands",
+        "b": "charlee | - | - | 2548 | thornlands"
+      },
+      {
+        "score": 0.375,
+        "blocked": true,
+        "a": "- | nguyen | 1918-11-28 | 3073 | glen eden",
+        "b": "- | orchad | 1918-11-28 | 3075 | glen eden"
+      },
+      {
+        "score": 0.375,
+        "blocked": true,
+        "a": "- | millar | - | 5032 | brighton",
+        "b": "- | alwast | - | 5032 | brighton"
+      },
+      {
+        "score": 0.3778,
+        "blocked": true,
+        "a": "jackson | barisic | 1945-08-22 | 2286 | ringwood east",
+        "b": "- | webb | 1945-08-22 | 2286 | -"
+      },
+      {
+        "score": 0.4,
+        "blocked": true,
+        "a": "kiarnee | rees | 1976-09-07 | 4214 | robertson",
+        "b": "julia | - | 1976-09-07 | 4214 | robertson"
+      },
+      {
+        "score": 0.4,
+        "blocked": true,
+        "a": "- | ryan | 1962-08-21 | 4207 | highton",
+        "b": "- | kothe | 1962-08-21 | 4207 | highton"
+      },
+      {
+        "score": 0.4,
+        "blocked": true,
+        "a": "jack | - | 1965-10-13 | 3212 | windermere",
+        "b": "elton | - | 1965-10-13 | 3212 | windermere"
+      },
+      {
+        "score": 0.4,
+        "blocked": true,
+        "a": "talia | - | 1944-05-28 | 2303 | newborough",
+        "b": "joran | - | 1944-05-28 | 2303 | newborough"
+      },
+      {
+        "score": 0.4147,
+        "blocked": true,
+        "a": "tara | radulescu | 1996-07-01 | 2118 | inglewood",
+        "b": "lachan | - | 1996-07-01 | 2181 | broulee"
+      },
+      {
+        "score": 0.4167,
+        "blocked": true,
+        "a": "dylan | czoloszynski | 1974-06-14 | 2065 | regents park",
+        "b": "connor | paine | - | 2065 | regents park"
+      },
+      {
+        "score": 0.4257,
+        "blocked": true,
+        "a": "tristan | shepherdson | 1917-01-29 | 4356 | brighton",
+        "b": "mikhayla | clacke | 1917-01-29 | 3456 | brigton"
+      },
+      {
+        "score": 0.4286,
+        "blocked": true,
+        "a": "david | candida | 1978-11-04 | 3146 | malvern",
+        "b": "alysaha | hyland | 1973-12-11 | 3146 | malvern"
+      },
+      {
+        "score": 0.4353,
+        "blocked": true,
+        "a": "reganne | sanakidis | 1962-12-17 | 5279 | kyabram",
+        "b": "chloe | - | 1962-12-17 | 5279 | kyabram"
+      },
+      {
+        "score": 0.4461,
+        "blocked": true,
+        "a": "hugh | campbell | 1955-07-03 | 6107 | beenleigh",
+        "b": "- | tholrn | 1955-07-03 | 6107 | beenleigh"
+      }
+    ]
+  },
+  "false_negatives_not_blocked_at_0.65": 4,
+  "engine_config_version": "v1",
+  "notes": [
+    "Settings were chosen on the development split only; the test split was scored once.",
+    "The curve is for charts and was not used to choose anything.",
+    "Each pair is scored on its own (no one-to-one assignment).",
+    "True pairs that blocking did not produce count as false negatives.",
+    "soc_sec_id is not used.",
+    "Febrl4 is synthetic, so these numbers describe a benchmark, not real casework."
+  ]
+}

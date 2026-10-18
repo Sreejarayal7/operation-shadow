@@ -62,6 +62,11 @@ class Evidence(Base):
     original_filename: Mapped[str | None] = mapped_column(String(255), nullable=True)
     stored_filename: Mapped[str | None] = mapped_column(String(255), nullable=True)
 
+    # The dataset record this evidence was made from, so it can be traced to its source row.
+    dataset_record_id: Mapped[uuid.UUID | None] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("dataset_records.id", ondelete="SET NULL"), nullable=True, index=True
+    )
+
     # Processing status tracking for the NLP job.
     status: Mapped[str] = mapped_column(
         String(20), default="queued", server_default="queued", index=True
