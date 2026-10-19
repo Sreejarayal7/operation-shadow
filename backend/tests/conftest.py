@@ -33,7 +33,7 @@ def clean_tables(migrated_database):
     with engine.begin() as conn:
         # Safety: refuse to wipe anything except the test database.
         assert conn.engine.url.database == "operation_shadow_test"
-        conn.execute(text("TRUNCATE users, cases, audit_events RESTART IDENTITY CASCADE"))
+        conn.execute(text("TRUNCATE users, cases, audit_events, datasets RESTART IDENTITY CASCADE"))
     yield
 
 
