@@ -1,0 +1,1168 @@
+{
+  "dataset": "Few-NERD (supervised), test split",
+  "sentences_evaluated": 2000,
+  "is_sample": true,
+  "model": {
+    "name": "en_core_web_sm",
+    "version": "3.8.0",
+    "spacy": "3.8.16"
+  },
+  "label_names": [
+    "O",
+    "art",
+    "building",
+    "event",
+    "location",
+    "organization",
+    "other",
+    "person",
+    "product"
+  ],
+  "mappings": {
+    "strict": {
+      "person": "PERSON",
+      "location": "LOCATION",
+      "organization": "ORG"
+    },
+    "broad": {
+      "person": "PERSON",
+      "location": "LOCATION",
+      "building": "LOCATION",
+      "organization": "ORG"
+    }
+  },
+  "predictions_cutting_a_token": 20,
+  "results": {
+    "strict": {
+      "per_type": {
+        "PERSON": {
+          "gold": 1098,
+          "predicted": 1204,
+          "tp": 662,
+          "fp": 542,
+          "fn": 436,
+          "fp_exact_span_other_label": 317,
+          "precision": 0.5498,
+          "recall": 0.6029,
+          "f1": 0.5752
+        },
+        "LOCATION": {
+          "gold": 1549,
+          "predicted": 1313,
+          "tp": 844,
+          "fp": 469,
+          "fn": 705,
+          "fp_exact_span_other_label": 225,
+          "precision": 0.6428,
+          "recall": 0.5449,
+          "f1": 0.5898
+        },
+        "ORG": {
+          "gold": 1127,
+          "predicted": 1643,
+          "tp": 550,
+          "fp": 1093,
+          "fn": 577,
+          "fp_exact_span_other_label": 562,
+          "precision": 0.3348,
+          "recall": 0.488,
+          "f1": 0.3971
+        }
+      },
+      "overall_micro": {
+        "gold": 3774,
+        "predicted": 4160,
+        "tp": 2056,
+        "fp": 2104,
+        "fn": 1718,
+        "precision": 0.4942,
+        "recall": 0.5448,
+        "f1": 0.5183
+      },
+      "examples": {
+        "PERSON": {
+          "false_positives": [
+            {
+              "text": "George Hall",
+              "gold_label_at_same_span": null,
+              "sentence": "In the early 1930s the band moved to the Grill Room of the Taft Hotel in New York ; the band was renamed `` George Hall and His Hotel Taft Orchestra `` ."
+            },
+            {
+              "text": "Elkin Memorial Park",
+              "gold_label_at_same_span": "location",
+              "sentence": "The final season of minor league play Elkin Memorial Park saw season attendance of 16,322 , an average of 299 per contest ."
+            },
+            {
+              "text": "Aston Martin DB7",
+              "gold_label_at_same_span": "product",
+              "sentence": "A prototype was fitted in the mid-'60s in a one-off DB5 extended 4 '' after the doors and driven by Marek personally , and a normally 6-cylinder Aston Martin DB7 was equipped with a V8 unit in 1998 ."
+            },
+            {
+              "text": "Aljazeera",
+              "gold_label_at_same_span": "organization",
+              "sentence": "He has caught the attention of major publications and media outlets such as CNN , The Huffington Post , Hypebeast , The Guardian , Juxtapoz Magazine , Daily Mail , NRDC , Aljazeera and Hi-Fructose Mag"
+            },
+            {
+              "text": "Christopher Hatton School",
+              "gold_label_at_same_span": null,
+              "sentence": "He was born in Wellingborough , Northamptonshire , where he attended Victoria Junior School , Westfield Boys School and Sir Christopher Hatton School ."
+            },
+            {
+              "text": "Lawrence",
+              "gold_label_at_same_span": null,
+              "sentence": "Lawrence claims that she was given cash , whereas Stephens claims that his life was threatened ."
+            },
+            {
+              "text": "Wii",
+              "gold_label_at_same_span": null,
+              "sentence": "Nintendo continued to sell the revised Wii model and the Wii Mini alongside the Wii U during the Wii U 's first release year ."
+            },
+            {
+              "text": "Maynooth Seminary",
+              "gold_label_at_same_span": "organization",
+              "sentence": "Kenyon entered Maynooth Seminary in 1829 – the year of Catholic Emancipation ."
+            },
+            {
+              "text": "Kōeido",
+              "gold_label_at_same_span": "organization",
+              "sentence": "The founder of Kōeido ( the purveyors of Kibi dango ) authored a travel guide in 1895 , in which he claimed that Kibitsuhiko rolled with his own hand some kibi dango to give to Emperor Jimmu who stopp"
+            },
+            {
+              "text": "Kibitsuhiko",
+              "gold_label_at_same_span": "organization",
+              "sentence": "The founder of Kōeido ( the purveyors of Kibi dango ) authored a travel guide in 1895 , in which he claimed that Kibitsuhiko rolled with his own hand some kibi dango to give to Emperor Jimmu who stopp"
+            },
+            {
+              "text": "Golaem",
+              "gold_label_at_same_span": "organization",
+              "sentence": "It is developed by Golaem , a France -based software company ( created in Rennes in 2009 ) ."
+            },
+            {
+              "text": "Team Orr",
+              "gold_label_at_same_span": "organization",
+              "sentence": "Team Orr scored four times on way to a 7–1 victory ."
+            },
+            {
+              "text": "Bolton",
+              "gold_label_at_same_span": "location",
+              "sentence": "The Croal Irwell Regional Park Project Proposal to create a green artery from the centre of Manchester to the West Pennine Moors was announced in June 2003 supported by Salford , Bury and Bolton counc"
+            },
+            {
+              "text": "Maximilian III Joseph",
+              "gold_label_at_same_span": null,
+              "sentence": "This led to the foundation by Maximilian III Joseph , Elector of Bavaria of the Bavarian Academy of Sciences and Humanities on 28 March 1759 ."
+            },
+            {
+              "text": "Benson",
+              "gold_label_at_same_span": "location",
+              "sentence": "Hunt represents the 8th legislative district in Omaha , consisting of the midtown neighborhoods of Dundee , Benson , and Keystone ."
+            }
+          ],
+          "false_negatives": [
+            {
+              "text": "Marek",
+              "gold_label": "person",
+              "predicted_type_at_same_span": null,
+              "sentence": "A prototype was fitted in the mid-'60s in a one-off DB5 extended 4 '' after the doors and driven by Marek personally , and a normally 6-cylinder Aston Martin DB7 was equipped with a V8 unit in 1998 ."
+            },
+            {
+              "text": "Quintus Petillius Cerialis",
+              "gold_label": "person",
+              "predicted_type_at_same_span": "ORG",
+              "sentence": "The Ninth suffered a serious defeat at the Battle of Camulodunum under Quintus Petillius Cerialis in the rebellion of Boudica ( 61 ) , when most of the foot-soldiers were killed in a disastrous attemp"
+            },
+            {
+              "text": "Kenyon",
+              "gold_label": "person",
+              "predicted_type_at_same_span": null,
+              "sentence": "Kenyon entered Maynooth Seminary in 1829 – the year of Catholic Emancipation ."
+            },
+            {
+              "text": "Dorsa",
+              "gold_label": "person",
+              "predicted_type_at_same_span": "ORG",
+              "sentence": "Dorsa has a Bachelor of Music in Composition from California State University , Northridge in 2001 , Master of Music in Harpsichord Performance at Cal State Northridge in 2004 , and a Doctor of Musica"
+            },
+            {
+              "text": "Amrinder",
+              "gold_label": "person",
+              "predicted_type_at_same_span": null,
+              "sentence": "Pune lost the match 1–3 with all three goals coming after Amrinder came on ."
+            },
+            {
+              "text": "Vadeebhasimha",
+              "gold_label": "person",
+              "predicted_type_at_same_span": null,
+              "sentence": "His pupil Vadeebhasimha wrote in prose `` Gayachintamani `` and `` Kshatrachudamini `` based on poet Banas `` Kadambari `` and minister Chavundaraya wrote `` Charitarasara `` ."
+            },
+            {
+              "text": "Sturdza",
+              "gold_label": "person",
+              "predicted_type_at_same_span": "LOCATION",
+              "sentence": "The peasantry was also aggrieved , and between 1846 and 1848 opposition to Sturdza intensified ."
+            },
+            {
+              "text": "Santa",
+              "gold_label": "person",
+              "predicted_type_at_same_span": "LOCATION",
+              "sentence": "Moreover , Santa is actually innocent of the crime , which was instead masterminded by scheming relative Cousin Mel , who is mentioned briefly in the song but made into a gold-digging villainness in t"
+            },
+            {
+              "text": "Maximilian III Joseph , Elector of Bavaria",
+              "gold_label": "person",
+              "predicted_type_at_same_span": null,
+              "sentence": "This led to the foundation by Maximilian III Joseph , Elector of Bavaria of the Bavarian Academy of Sciences and Humanities on 28 March 1759 ."
+            },
+            {
+              "text": "Covaci",
+              "gold_label": "person",
+              "predicted_type_at_same_span": null,
+              "sentence": "Internal conflicts , especially between Covaci and Baniciu , were making headlines in the media ."
+            },
+            {
+              "text": "Baniciu",
+              "gold_label": "person",
+              "predicted_type_at_same_span": null,
+              "sentence": "Internal conflicts , especially between Covaci and Baniciu , were making headlines in the media ."
+            },
+            {
+              "text": "Allistair Pinsof",
+              "gold_label": "person",
+              "predicted_type_at_same_span": null,
+              "sentence": "Allistair Pinsof of `` Destructoid `` , praised the game , saying the controls were as good as that of `` Super Metroid `` and `` Super Castlevania IV . ''"
+            },
+            {
+              "text": "Siddhi",
+              "gold_label": "person",
+              "predicted_type_at_same_span": "ORG",
+              "sentence": "At a festival , Siddhi saves Vin from being shot at by Rudra ."
+            },
+            {
+              "text": "Rudra",
+              "gold_label": "person",
+              "predicted_type_at_same_span": "LOCATION",
+              "sentence": "At a festival , Siddhi saves Vin from being shot at by Rudra ."
+            },
+            {
+              "text": "MacKeith",
+              "gold_label": "person",
+              "predicted_type_at_same_span": "ORG",
+              "sentence": "A German teacher for much of her life , MacKeith also advocated for peace during the Aldermaston Marches in the 1950s and demonstrations against the Vietnam War in Grosvenor Square in the 1960s ."
+            }
+          ]
+        },
+        "LOCATION": {
+          "false_positives": [
+            {
+              "text": "Cnidaria",
+              "gold_label_at_same_span": "other",
+              "sentence": "The Cnidaria are a group of animals found exclusively in aquatic and mostly marine environments ."
+            },
+            {
+              "text": "Battle of Camulodunum under",
+              "gold_label_at_same_span": null,
+              "sentence": "The Ninth suffered a serious defeat at the Battle of Camulodunum under Quintus Petillius Cerialis in the rebellion of Boudica ( 61 ) , when most of the foot-soldiers were killed in a disastrous attemp"
+            },
+            {
+              "text": "Boudica",
+              "gold_label_at_same_span": "event",
+              "sentence": "The Ninth suffered a serious defeat at the Battle of Camulodunum under Quintus Petillius Cerialis in the rebellion of Boudica ( 61 ) , when most of the foot-soldiers were killed in a disastrous attemp"
+            },
+            {
+              "text": "England",
+              "gold_label_at_same_span": "organization",
+              "sentence": "The lowest match aggregate in ODI history for England is 91 scored at the 1979 Cricket World Cup against Canada ."
+            },
+            {
+              "text": "Canada",
+              "gold_label_at_same_span": "organization",
+              "sentence": "The lowest match aggregate in ODI history for England is 91 scored at the 1979 Cricket World Cup against Canada ."
+            },
+            {
+              "text": "Los Angeles County",
+              "gold_label_at_same_span": null,
+              "sentence": "Perhaps the best known Ward LaFrance product was the P-80 `` Ambassador '' model of pumper , one of which was donated as product placement by the company to be used as the fictional Los Angeles County"
+            },
+            {
+              "text": "Wii U 's",
+              "gold_label_at_same_span": null,
+              "sentence": "Nintendo continued to sell the revised Wii model and the Wii Mini alongside the Wii U during the Wii U 's first release year ."
+            },
+            {
+              "text": "Weston Airport",
+              "gold_label_at_same_span": "building",
+              "sentence": "Dublin is also served by Weston Airport and other small facilities , by a range of helicopter operators , and the military and some State services use Casement Aerodrome nearby ."
+            },
+            {
+              "text": "Casement Aerodrome",
+              "gold_label_at_same_span": "building",
+              "sentence": "Dublin is also served by Weston Airport and other small facilities , by a range of helicopter operators , and the military and some State services use Casement Aerodrome nearby ."
+            },
+            {
+              "text": "Kibi",
+              "gold_label_at_same_span": null,
+              "sentence": "The founder of Kōeido ( the purveyors of Kibi dango ) authored a travel guide in 1895 , in which he claimed that Kibitsuhiko rolled with his own hand some kibi dango to give to Emperor Jimmu who stopp"
+            },
+            {
+              "text": "Takayama Palace",
+              "gold_label_at_same_span": "building",
+              "sentence": "The founder of Kōeido ( the purveyors of Kibi dango ) authored a travel guide in 1895 , in which he claimed that Kibitsuhiko rolled with his own hand some kibi dango to give to Emperor Jimmu who stopp"
+            },
+            {
+              "text": "MedAmerica",
+              "gold_label_at_same_span": null,
+              "sentence": "She has since worked with homeless patients and holds the position of Management Consultant fo r MedAmerica ."
+            },
+            {
+              "text": "Pakistan",
+              "gold_label_at_same_span": null,
+              "sentence": "Gonu caused strong gusty winds and torrential rainfall along Pakistan 's Arabian Sea coast from Karachi to Gwadar ."
+            },
+            {
+              "text": "Arabian Sea",
+              "gold_label_at_same_span": null,
+              "sentence": "Gonu caused strong gusty winds and torrential rainfall along Pakistan 's Arabian Sea coast from Karachi to Gwadar ."
+            },
+            {
+              "text": "Sturdza",
+              "gold_label_at_same_span": "person",
+              "sentence": "The peasantry was also aggrieved , and between 1846 and 1848 opposition to Sturdza intensified ."
+            }
+          ],
+          "false_negatives": [
+            {
+              "text": "Elkin Memorial Park",
+              "gold_label": "location",
+              "predicted_type_at_same_span": "PERSON",
+              "sentence": "The final season of minor league play Elkin Memorial Park saw season attendance of 16,322 , an average of 299 per contest ."
+            },
+            {
+              "text": "American",
+              "gold_label": "location",
+              "predicted_type_at_same_span": null,
+              "sentence": "Elin Hilderbrand is an American writer mostly of romance novels ."
+            },
+            {
+              "text": "Camulodunum",
+              "gold_label": "location",
+              "predicted_type_at_same_span": null,
+              "sentence": "The Ninth suffered a serious defeat at the Battle of Camulodunum under Quintus Petillius Cerialis in the rebellion of Boudica ( 61 ) , when most of the foot-soldiers were killed in a disastrous attemp"
+            },
+            {
+              "text": "Colchester",
+              "gold_label": "location",
+              "predicted_type_at_same_span": null,
+              "sentence": "The Ninth suffered a serious defeat at the Battle of Camulodunum under Quintus Petillius Cerialis in the rebellion of Boudica ( 61 ) , when most of the foot-soldiers were killed in a disastrous attemp"
+            },
+            {
+              "text": "Cajamarca",
+              "gold_label": "location",
+              "predicted_type_at_same_span": null,
+              "sentence": "He is a Congressman representing Cajamarca for the period 2006–2011 , and belongs to the Union for Peru party ."
+            },
+            {
+              "text": "Argentine",
+              "gold_label": "location",
+              "predicted_type_at_same_span": null,
+              "sentence": "Victor Cristaldo ( born 10 May 1967 ) is a retired Argentine -born Australia n professional footballer of Paraguay an descent ."
+            },
+            {
+              "text": "Paraguay",
+              "gold_label": "location",
+              "predicted_type_at_same_span": "ORG",
+              "sentence": "Victor Cristaldo ( born 10 May 1967 ) is a retired Argentine -born Australia n professional footballer of Paraguay an descent ."
+            },
+            {
+              "text": "Rightor 's Point",
+              "gold_label": "location",
+              "predicted_type_at_same_span": null,
+              "sentence": "Early communities began to appear at the beginning of the 19th century , including Lynchburg , Harrisburg , and Rightor 's Point ( modern Morgan 's Point ) in the 1820s ."
+            },
+            {
+              "text": "Morgan 's Point",
+              "gold_label": "location",
+              "predicted_type_at_same_span": null,
+              "sentence": "Early communities began to appear at the beginning of the 19th century , including Lynchburg , Harrisburg , and Rightor 's Point ( modern Morgan 's Point ) in the 1820s ."
+            },
+            {
+              "text": "Conway",
+              "gold_label": "location",
+              "predicted_type_at_same_span": "ORG",
+              "sentence": "Conway is the hub of operations for Norfolk Southern in the Greater Pittsburgh area , featuring a hump yard and a crew change point for virtually all Pittsburgh and Fort Wayne Line trains ."
+            },
+            {
+              "text": "Norfolk Southern",
+              "gold_label": "location",
+              "predicted_type_at_same_span": "ORG",
+              "sentence": "Conway is the hub of operations for Norfolk Southern in the Greater Pittsburgh area , featuring a hump yard and a crew change point for virtually all Pittsburgh and Fort Wayne Line trains ."
+            },
+            {
+              "text": "Pakistan 's Arabian Sea coast",
+              "gold_label": "location",
+              "predicted_type_at_same_span": null,
+              "sentence": "Gonu caused strong gusty winds and torrential rainfall along Pakistan 's Arabian Sea coast from Karachi to Gwadar ."
+            },
+            {
+              "text": "Karachi",
+              "gold_label": "location",
+              "predicted_type_at_same_span": "ORG",
+              "sentence": "Gonu caused strong gusty winds and torrential rainfall along Pakistan 's Arabian Sea coast from Karachi to Gwadar ."
+            },
+            {
+              "text": "Gwadar",
+              "gold_label": "location",
+              "predicted_type_at_same_span": null,
+              "sentence": "Gonu caused strong gusty winds and torrential rainfall along Pakistan 's Arabian Sea coast from Karachi to Gwadar ."
+            },
+            {
+              "text": "West Pennine Moors",
+              "gold_label": "location",
+              "predicted_type_at_same_span": "ORG",
+              "sentence": "The Croal Irwell Regional Park Project Proposal to create a green artery from the centre of Manchester to the West Pennine Moors was announced in June 2003 supported by Salford , Bury and Bolton counc"
+            }
+          ]
+        },
+        "ORG": {
+          "false_positives": [
+            {
+              "text": "Taft Hotel",
+              "gold_label_at_same_span": "building",
+              "sentence": "In the early 1930s the band moved to the Grill Room of the Taft Hotel in New York ; the band was renamed `` George Hall and His Hotel Taft Orchestra `` ."
+            },
+            {
+              "text": "C-USA",
+              "gold_label_at_same_span": null,
+              "sentence": "They finished the season 14–19 , 9–9 in C-USA play to finish in seventh place ."
+            },
+            {
+              "text": "Huffington Post",
+              "gold_label_at_same_span": null,
+              "sentence": "He has caught the attention of major publications and media outlets such as CNN , The Huffington Post , Hypebeast , The Guardian , Juxtapoz Magazine , Daily Mail , NRDC , Aljazeera and Hi-Fructose Mag"
+            },
+            {
+              "text": "Guardian",
+              "gold_label_at_same_span": null,
+              "sentence": "He has caught the attention of major publications and media outlets such as CNN , The Huffington Post , Hypebeast , The Guardian , Juxtapoz Magazine , Daily Mail , NRDC , Aljazeera and Hi-Fructose Mag"
+            },
+            {
+              "text": "Daily Mail",
+              "gold_label_at_same_span": null,
+              "sentence": "He has caught the attention of major publications and media outlets such as CNN , The Huffington Post , Hypebeast , The Guardian , Juxtapoz Magazine , Daily Mail , NRDC , Aljazeera and Hi-Fructose Mag"
+            },
+            {
+              "text": "NRDC",
+              "gold_label_at_same_span": null,
+              "sentence": "He has caught the attention of major publications and media outlets such as CNN , The Huffington Post , Hypebeast , The Guardian , Juxtapoz Magazine , Daily Mail , NRDC , Aljazeera and Hi-Fructose Mag"
+            },
+            {
+              "text": "Quintus Petillius Cerialis",
+              "gold_label_at_same_span": "person",
+              "sentence": "The Ninth suffered a serious defeat at the Battle of Camulodunum under Quintus Petillius Cerialis in the rebellion of Boudica ( 61 ) , when most of the foot-soldiers were killed in a disastrous attemp"
+            },
+            {
+              "text": "Camulodunum ( Colchester",
+              "gold_label_at_same_span": null,
+              "sentence": "The Ninth suffered a serious defeat at the Battle of Camulodunum under Quintus Petillius Cerialis in the rebellion of Boudica ( 61 ) , when most of the foot-soldiers were killed in a disastrous attemp"
+            },
+            {
+              "text": "Union for Peru party",
+              "gold_label_at_same_span": null,
+              "sentence": "He is a Congressman representing Cajamarca for the period 2006–2011 , and belongs to the Union for Peru party ."
+            },
+            {
+              "text": "ODI",
+              "gold_label_at_same_span": null,
+              "sentence": "The lowest match aggregate in ODI history for England is 91 scored at the 1979 Cricket World Cup against Canada ."
+            },
+            {
+              "text": "Paraguay",
+              "gold_label_at_same_span": "location",
+              "sentence": "Victor Cristaldo ( born 10 May 1967 ) is a retired Argentine -born Australia n professional footballer of Paraguay an descent ."
+            },
+            {
+              "text": "State",
+              "gold_label_at_same_span": null,
+              "sentence": "Dublin is also served by Weston Airport and other small facilities , by a range of helicopter operators , and the military and some State services use Casement Aerodrome nearby ."
+            },
+            {
+              "text": "SFO",
+              "gold_label_at_same_span": null,
+              "sentence": "Furthermore , the SFO offered to pay reasonable legal costs ."
+            },
+            {
+              "text": "Morgan",
+              "gold_label_at_same_span": null,
+              "sentence": "Early communities began to appear at the beginning of the 19th century , including Lynchburg , Harrisburg , and Rightor 's Point ( modern Morgan 's Point ) in the 1820s ."
+            },
+            {
+              "text": "Dorsa",
+              "gold_label_at_same_span": "person",
+              "sentence": "Dorsa has a Bachelor of Music in Composition from California State University , Northridge in 2001 , Master of Music in Harpsichord Performance at Cal State Northridge in 2004 , and a Doctor of Musica"
+            }
+          ],
+          "false_negatives": [
+            {
+              "text": "George Hall and His Hotel Taft Orchestra",
+              "gold_label": "organization",
+              "predicted_type_at_same_span": null,
+              "sentence": "In the early 1930s the band moved to the Grill Room of the Taft Hotel in New York ; the band was renamed `` George Hall and His Hotel Taft Orchestra `` ."
+            },
+            {
+              "text": "The Huffington Post",
+              "gold_label": "organization",
+              "predicted_type_at_same_span": null,
+              "sentence": "He has caught the attention of major publications and media outlets such as CNN , The Huffington Post , Hypebeast , The Guardian , Juxtapoz Magazine , Daily Mail , NRDC , Aljazeera and Hi-Fructose Mag"
+            },
+            {
+              "text": "The Guardian",
+              "gold_label": "organization",
+              "predicted_type_at_same_span": null,
+              "sentence": "He has caught the attention of major publications and media outlets such as CNN , The Huffington Post , Hypebeast , The Guardian , Juxtapoz Magazine , Daily Mail , NRDC , Aljazeera and Hi-Fructose Mag"
+            },
+            {
+              "text": "Daily Mail , NRDC",
+              "gold_label": "organization",
+              "predicted_type_at_same_span": null,
+              "sentence": "He has caught the attention of major publications and media outlets such as CNN , The Huffington Post , Hypebeast , The Guardian , Juxtapoz Magazine , Daily Mail , NRDC , Aljazeera and Hi-Fructose Mag"
+            },
+            {
+              "text": "Aljazeera",
+              "gold_label": "organization",
+              "predicted_type_at_same_span": "PERSON",
+              "sentence": "He has caught the attention of major publications and media outlets such as CNN , The Huffington Post , Hypebeast , The Guardian , Juxtapoz Magazine , Daily Mail , NRDC , Aljazeera and Hi-Fructose Mag"
+            },
+            {
+              "text": "Hi-Fructose Magazine",
+              "gold_label": "organization",
+              "predicted_type_at_same_span": null,
+              "sentence": "He has caught the attention of major publications and media outlets such as CNN , The Huffington Post , Hypebeast , The Guardian , Juxtapoz Magazine , Daily Mail , NRDC , Aljazeera and Hi-Fructose Mag"
+            },
+            {
+              "text": "Peru party",
+              "gold_label": "organization",
+              "predicted_type_at_same_span": null,
+              "sentence": "He is a Congressman representing Cajamarca for the period 2006–2011 , and belongs to the Union for Peru party ."
+            },
+            {
+              "text": "Sir Christopher Hatton School",
+              "gold_label": "organization",
+              "predicted_type_at_same_span": null,
+              "sentence": "He was born in Wellingborough , Northamptonshire , where he attended Victoria Junior School , Westfield Boys School and Sir Christopher Hatton School ."
+            },
+            {
+              "text": "England",
+              "gold_label": "organization",
+              "predicted_type_at_same_span": "LOCATION",
+              "sentence": "The lowest match aggregate in ODI history for England is 91 scored at the 1979 Cricket World Cup against Canada ."
+            },
+            {
+              "text": "Canada",
+              "gold_label": "organization",
+              "predicted_type_at_same_span": "LOCATION",
+              "sentence": "The lowest match aggregate in ODI history for England is 91 scored at the 1979 Cricket World Cup against Canada ."
+            },
+            {
+              "text": "Los Angeles County Fire Department Engine 51",
+              "gold_label": "organization",
+              "predicted_type_at_same_span": null,
+              "sentence": "Perhaps the best known Ward LaFrance product was the P-80 `` Ambassador '' model of pumper , one of which was donated as product placement by the company to be used as the fictional Los Angeles County"
+            },
+            {
+              "text": "Maynooth Seminary",
+              "gold_label": "organization",
+              "predicted_type_at_same_span": "PERSON",
+              "sentence": "Kenyon entered Maynooth Seminary in 1829 – the year of Catholic Emancipation ."
+            },
+            {
+              "text": "Receiver Records",
+              "gold_label": "organization",
+              "predicted_type_at_same_span": null,
+              "sentence": "He went on to produce Kim Fowley and the BMX Bandits ( band ) Receiver Records ' album `` Hidden Agenda At the Thirteenth Not `` ."
+            },
+            {
+              "text": "Kōeido",
+              "gold_label": "organization",
+              "predicted_type_at_same_span": "PERSON",
+              "sentence": "The founder of Kōeido ( the purveyors of Kibi dango ) authored a travel guide in 1895 , in which he claimed that Kibitsuhiko rolled with his own hand some kibi dango to give to Emperor Jimmu who stopp"
+            },
+            {
+              "text": "Kibitsuhiko",
+              "gold_label": "organization",
+              "predicted_type_at_same_span": "PERSON",
+              "sentence": "The founder of Kōeido ( the purveyors of Kibi dango ) authored a travel guide in 1895 , in which he claimed that Kibitsuhiko rolled with his own hand some kibi dango to give to Emperor Jimmu who stopp"
+            }
+          ]
+        }
+      }
+    },
+    "broad": {
+      "per_type": {
+        "PERSON": {
+          "gold": 1098,
+          "predicted": 1204,
+          "tp": 662,
+          "fp": 542,
+          "fn": 436,
+          "fp_exact_span_other_label": 317,
+          "precision": 0.5498,
+          "recall": 0.6029,
+          "f1": 0.5752
+        },
+        "LOCATION": {
+          "gold": 1796,
+          "predicted": 1313,
+          "tp": 886,
+          "fp": 427,
+          "fn": 910,
+          "fp_exact_span_other_label": 183,
+          "precision": 0.6748,
+          "recall": 0.4933,
+          "f1": 0.57
+        },
+        "ORG": {
+          "gold": 1127,
+          "predicted": 1643,
+          "tp": 550,
+          "fp": 1093,
+          "fn": 577,
+          "fp_exact_span_other_label": 562,
+          "precision": 0.3348,
+          "recall": 0.488,
+          "f1": 0.3971
+        }
+      },
+      "overall_micro": {
+        "gold": 4021,
+        "predicted": 4160,
+        "tp": 2098,
+        "fp": 2062,
+        "fn": 1923,
+        "precision": 0.5043,
+        "recall": 0.5218,
+        "f1": 0.5129
+      },
+      "examples": {
+        "PERSON": {
+          "false_positives": [
+            {
+              "text": "George Hall",
+              "gold_label_at_same_span": null,
+              "sentence": "In the early 1930s the band moved to the Grill Room of the Taft Hotel in New York ; the band was renamed `` George Hall and His Hotel Taft Orchestra `` ."
+            },
+            {
+              "text": "Elkin Memorial Park",
+              "gold_label_at_same_span": "location",
+              "sentence": "The final season of minor league play Elkin Memorial Park saw season attendance of 16,322 , an average of 299 per contest ."
+            },
+            {
+              "text": "Aston Martin DB7",
+              "gold_label_at_same_span": "product",
+              "sentence": "A prototype was fitted in the mid-'60s in a one-off DB5 extended 4 '' after the doors and driven by Marek personally , and a normally 6-cylinder Aston Martin DB7 was equipped with a V8 unit in 1998 ."
+            },
+            {
+              "text": "Aljazeera",
+              "gold_label_at_same_span": "organization",
+              "sentence": "He has caught the attention of major publications and media outlets such as CNN , The Huffington Post , Hypebeast , The Guardian , Juxtapoz Magazine , Daily Mail , NRDC , Aljazeera and Hi-Fructose Mag"
+            },
+            {
+              "text": "Christopher Hatton School",
+              "gold_label_at_same_span": null,
+              "sentence": "He was born in Wellingborough , Northamptonshire , where he attended Victoria Junior School , Westfield Boys School and Sir Christopher Hatton School ."
+            },
+            {
+              "text": "Lawrence",
+              "gold_label_at_same_span": null,
+              "sentence": "Lawrence claims that she was given cash , whereas Stephens claims that his life was threatened ."
+            },
+            {
+              "text": "Wii",
+              "gold_label_at_same_span": null,
+              "sentence": "Nintendo continued to sell the revised Wii model and the Wii Mini alongside the Wii U during the Wii U 's first release year ."
+            },
+            {
+              "text": "Maynooth Seminary",
+              "gold_label_at_same_span": "organization",
+              "sentence": "Kenyon entered Maynooth Seminary in 1829 – the year of Catholic Emancipation ."
+            },
+            {
+              "text": "Kōeido",
+              "gold_label_at_same_span": "organization",
+              "sentence": "The founder of Kōeido ( the purveyors of Kibi dango ) authored a travel guide in 1895 , in which he claimed that Kibitsuhiko rolled with his own hand some kibi dango to give to Emperor Jimmu who stopp"
+            },
+            {
+              "text": "Kibitsuhiko",
+              "gold_label_at_same_span": "organization",
+              "sentence": "The founder of Kōeido ( the purveyors of Kibi dango ) authored a travel guide in 1895 , in which he claimed that Kibitsuhiko rolled with his own hand some kibi dango to give to Emperor Jimmu who stopp"
+            },
+            {
+              "text": "Golaem",
+              "gold_label_at_same_span": "organization",
+              "sentence": "It is developed by Golaem , a France -based software company ( created in Rennes in 2009 ) ."
+            },
+            {
+              "text": "Team Orr",
+              "gold_label_at_same_span": "organization",
+              "sentence": "Team Orr scored four times on way to a 7–1 victory ."
+            },
+            {
+              "text": "Bolton",
+              "gold_label_at_same_span": "location",
+              "sentence": "The Croal Irwell Regional Park Project Proposal to create a green artery from the centre of Manchester to the West Pennine Moors was announced in June 2003 supported by Salford , Bury and Bolton counc"
+            },
+            {
+              "text": "Maximilian III Joseph",
+              "gold_label_at_same_span": null,
+              "sentence": "This led to the foundation by Maximilian III Joseph , Elector of Bavaria of the Bavarian Academy of Sciences and Humanities on 28 March 1759 ."
+            },
+            {
+              "text": "Benson",
+              "gold_label_at_same_span": "location",
+              "sentence": "Hunt represents the 8th legislative district in Omaha , consisting of the midtown neighborhoods of Dundee , Benson , and Keystone ."
+            }
+          ],
+          "false_negatives": [
+            {
+              "text": "Marek",
+              "gold_label": "person",
+              "predicted_type_at_same_span": null,
+              "sentence": "A prototype was fitted in the mid-'60s in a one-off DB5 extended 4 '' after the doors and driven by Marek personally , and a normally 6-cylinder Aston Martin DB7 was equipped with a V8 unit in 1998 ."
+            },
+            {
+              "text": "Quintus Petillius Cerialis",
+              "gold_label": "person",
+              "predicted_type_at_same_span": "ORG",
+              "sentence": "The Ninth suffered a serious defeat at the Battle of Camulodunum under Quintus Petillius Cerialis in the rebellion of Boudica ( 61 ) , when most of the foot-soldiers were killed in a disastrous attemp"
+            },
+            {
+              "text": "Kenyon",
+              "gold_label": "person",
+              "predicted_type_at_same_span": null,
+              "sentence": "Kenyon entered Maynooth Seminary in 1829 – the year of Catholic Emancipation ."
+            },
+            {
+              "text": "Dorsa",
+              "gold_label": "person",
+              "predicted_type_at_same_span": "ORG",
+              "sentence": "Dorsa has a Bachelor of Music in Composition from California State University , Northridge in 2001 , Master of Music in Harpsichord Performance at Cal State Northridge in 2004 , and a Doctor of Musica"
+            },
+            {
+              "text": "Amrinder",
+              "gold_label": "person",
+              "predicted_type_at_same_span": null,
+              "sentence": "Pune lost the match 1–3 with all three goals coming after Amrinder came on ."
+            },
+            {
+              "text": "Vadeebhasimha",
+              "gold_label": "person",
+              "predicted_type_at_same_span": null,
+              "sentence": "His pupil Vadeebhasimha wrote in prose `` Gayachintamani `` and `` Kshatrachudamini `` based on poet Banas `` Kadambari `` and minister Chavundaraya wrote `` Charitarasara `` ."
+            },
+            {
+              "text": "Sturdza",
+              "gold_label": "person",
+              "predicted_type_at_same_span": "LOCATION",
+              "sentence": "The peasantry was also aggrieved , and between 1846 and 1848 opposition to Sturdza intensified ."
+            },
+            {
+              "text": "Santa",
+              "gold_label": "person",
+              "predicted_type_at_same_span": "LOCATION",
+              "sentence": "Moreover , Santa is actually innocent of the crime , which was instead masterminded by scheming relative Cousin Mel , who is mentioned briefly in the song but made into a gold-digging villainness in t"
+            },
+            {
+              "text": "Maximilian III Joseph , Elector of Bavaria",
+              "gold_label": "person",
+              "predicted_type_at_same_span": null,
+              "sentence": "This led to the foundation by Maximilian III Joseph , Elector of Bavaria of the Bavarian Academy of Sciences and Humanities on 28 March 1759 ."
+            },
+            {
+              "text": "Covaci",
+              "gold_label": "person",
+              "predicted_type_at_same_span": null,
+              "sentence": "Internal conflicts , especially between Covaci and Baniciu , were making headlines in the media ."
+            },
+            {
+              "text": "Baniciu",
+              "gold_label": "person",
+              "predicted_type_at_same_span": null,
+              "sentence": "Internal conflicts , especially between Covaci and Baniciu , were making headlines in the media ."
+            },
+            {
+              "text": "Allistair Pinsof",
+              "gold_label": "person",
+              "predicted_type_at_same_span": null,
+              "sentence": "Allistair Pinsof of `` Destructoid `` , praised the game , saying the controls were as good as that of `` Super Metroid `` and `` Super Castlevania IV . ''"
+            },
+            {
+              "text": "Siddhi",
+              "gold_label": "person",
+              "predicted_type_at_same_span": "ORG",
+              "sentence": "At a festival , Siddhi saves Vin from being shot at by Rudra ."
+            },
+            {
+              "text": "Rudra",
+              "gold_label": "person",
+              "predicted_type_at_same_span": "LOCATION",
+              "sentence": "At a festival , Siddhi saves Vin from being shot at by Rudra ."
+            },
+            {
+              "text": "MacKeith",
+              "gold_label": "person",
+              "predicted_type_at_same_span": "ORG",
+              "sentence": "A German teacher for much of her life , MacKeith also advocated for peace during the Aldermaston Marches in the 1950s and demonstrations against the Vietnam War in Grosvenor Square in the 1960s ."
+            }
+          ]
+        },
+        "LOCATION": {
+          "false_positives": [
+            {
+              "text": "Cnidaria",
+              "gold_label_at_same_span": "other",
+              "sentence": "The Cnidaria are a group of animals found exclusively in aquatic and mostly marine environments ."
+            },
+            {
+              "text": "Battle of Camulodunum under",
+              "gold_label_at_same_span": null,
+              "sentence": "The Ninth suffered a serious defeat at the Battle of Camulodunum under Quintus Petillius Cerialis in the rebellion of Boudica ( 61 ) , when most of the foot-soldiers were killed in a disastrous attemp"
+            },
+            {
+              "text": "Boudica",
+              "gold_label_at_same_span": "event",
+              "sentence": "The Ninth suffered a serious defeat at the Battle of Camulodunum under Quintus Petillius Cerialis in the rebellion of Boudica ( 61 ) , when most of the foot-soldiers were killed in a disastrous attemp"
+            },
+            {
+              "text": "England",
+              "gold_label_at_same_span": "organization",
+              "sentence": "The lowest match aggregate in ODI history for England is 91 scored at the 1979 Cricket World Cup against Canada ."
+            },
+            {
+              "text": "Canada",
+              "gold_label_at_same_span": "organization",
+              "sentence": "The lowest match aggregate in ODI history for England is 91 scored at the 1979 Cricket World Cup against Canada ."
+            },
+            {
+              "text": "Los Angeles County",
+              "gold_label_at_same_span": null,
+              "sentence": "Perhaps the best known Ward LaFrance product was the P-80 `` Ambassador '' model of pumper , one of which was donated as product placement by the company to be used as the fictional Los Angeles County"
+            },
+            {
+              "text": "Wii U 's",
+              "gold_label_at_same_span": null,
+              "sentence": "Nintendo continued to sell the revised Wii model and the Wii Mini alongside the Wii U during the Wii U 's first release year ."
+            },
+            {
+              "text": "Kibi",
+              "gold_label_at_same_span": null,
+              "sentence": "The founder of Kōeido ( the purveyors of Kibi dango ) authored a travel guide in 1895 , in which he claimed that Kibitsuhiko rolled with his own hand some kibi dango to give to Emperor Jimmu who stopp"
+            },
+            {
+              "text": "MedAmerica",
+              "gold_label_at_same_span": null,
+              "sentence": "She has since worked with homeless patients and holds the position of Management Consultant fo r MedAmerica ."
+            },
+            {
+              "text": "Pakistan",
+              "gold_label_at_same_span": null,
+              "sentence": "Gonu caused strong gusty winds and torrential rainfall along Pakistan 's Arabian Sea coast from Karachi to Gwadar ."
+            },
+            {
+              "text": "Arabian Sea",
+              "gold_label_at_same_span": null,
+              "sentence": "Gonu caused strong gusty winds and torrential rainfall along Pakistan 's Arabian Sea coast from Karachi to Gwadar ."
+            },
+            {
+              "text": "Sturdza",
+              "gold_label_at_same_span": "person",
+              "sentence": "The peasantry was also aggrieved , and between 1846 and 1848 opposition to Sturdza intensified ."
+            },
+            {
+              "text": "Del Imaginario Discos",
+              "gold_label_at_same_span": "organization",
+              "sentence": "Argentina 's Del Imaginario Discos also released the album in 2007 ."
+            },
+            {
+              "text": "Santa",
+              "gold_label_at_same_span": "person",
+              "sentence": "Moreover , Santa is actually innocent of the crime , which was instead masterminded by scheming relative Cousin Mel , who is mentioned briefly in the song but made into a gold-digging villainness in t"
+            },
+            {
+              "text": "Newfoundland",
+              "gold_label_at_same_span": null,
+              "sentence": "The Newfoundland Reform Liberal Party was a leader-centred political party in Newfoundland and Labrador , Canada from 1975 to 1979 ."
+            }
+          ],
+          "false_negatives": [
+            {
+              "text": "Grill Room",
+              "gold_label": "building",
+              "predicted_type_at_same_span": null,
+              "sentence": "In the early 1930s the band moved to the Grill Room of the Taft Hotel in New York ; the band was renamed `` George Hall and His Hotel Taft Orchestra `` ."
+            },
+            {
+              "text": "Taft Hotel",
+              "gold_label": "building",
+              "predicted_type_at_same_span": "ORG",
+              "sentence": "In the early 1930s the band moved to the Grill Room of the Taft Hotel in New York ; the band was renamed `` George Hall and His Hotel Taft Orchestra `` ."
+            },
+            {
+              "text": "Elkin Memorial Park",
+              "gold_label": "location",
+              "predicted_type_at_same_span": "PERSON",
+              "sentence": "The final season of minor league play Elkin Memorial Park saw season attendance of 16,322 , an average of 299 per contest ."
+            },
+            {
+              "text": "American",
+              "gold_label": "location",
+              "predicted_type_at_same_span": null,
+              "sentence": "Elin Hilderbrand is an American writer mostly of romance novels ."
+            },
+            {
+              "text": "Camulodunum",
+              "gold_label": "location",
+              "predicted_type_at_same_span": null,
+              "sentence": "The Ninth suffered a serious defeat at the Battle of Camulodunum under Quintus Petillius Cerialis in the rebellion of Boudica ( 61 ) , when most of the foot-soldiers were killed in a disastrous attemp"
+            },
+            {
+              "text": "Colchester",
+              "gold_label": "location",
+              "predicted_type_at_same_span": null,
+              "sentence": "The Ninth suffered a serious defeat at the Battle of Camulodunum under Quintus Petillius Cerialis in the rebellion of Boudica ( 61 ) , when most of the foot-soldiers were killed in a disastrous attemp"
+            },
+            {
+              "text": "Cajamarca",
+              "gold_label": "location",
+              "predicted_type_at_same_span": null,
+              "sentence": "He is a Congressman representing Cajamarca for the period 2006–2011 , and belongs to the Union for Peru party ."
+            },
+            {
+              "text": "Argentine",
+              "gold_label": "location",
+              "predicted_type_at_same_span": null,
+              "sentence": "Victor Cristaldo ( born 10 May 1967 ) is a retired Argentine -born Australia n professional footballer of Paraguay an descent ."
+            },
+            {
+              "text": "Paraguay",
+              "gold_label": "location",
+              "predicted_type_at_same_span": "ORG",
+              "sentence": "Victor Cristaldo ( born 10 May 1967 ) is a retired Argentine -born Australia n professional footballer of Paraguay an descent ."
+            },
+            {
+              "text": "Rightor 's Point",
+              "gold_label": "location",
+              "predicted_type_at_same_span": null,
+              "sentence": "Early communities began to appear at the beginning of the 19th century , including Lynchburg , Harrisburg , and Rightor 's Point ( modern Morgan 's Point ) in the 1820s ."
+            },
+            {
+              "text": "Morgan 's Point",
+              "gold_label": "location",
+              "predicted_type_at_same_span": null,
+              "sentence": "Early communities began to appear at the beginning of the 19th century , including Lynchburg , Harrisburg , and Rightor 's Point ( modern Morgan 's Point ) in the 1820s ."
+            },
+            {
+              "text": "Conway",
+              "gold_label": "location",
+              "predicted_type_at_same_span": "ORG",
+              "sentence": "Conway is the hub of operations for Norfolk Southern in the Greater Pittsburgh area , featuring a hump yard and a crew change point for virtually all Pittsburgh and Fort Wayne Line trains ."
+            },
+            {
+              "text": "Norfolk Southern",
+              "gold_label": "location",
+              "predicted_type_at_same_span": "ORG",
+              "sentence": "Conway is the hub of operations for Norfolk Southern in the Greater Pittsburgh area , featuring a hump yard and a crew change point for virtually all Pittsburgh and Fort Wayne Line trains ."
+            },
+            {
+              "text": "Pakistan 's Arabian Sea coast",
+              "gold_label": "location",
+              "predicted_type_at_same_span": null,
+              "sentence": "Gonu caused strong gusty winds and torrential rainfall along Pakistan 's Arabian Sea coast from Karachi to Gwadar ."
+            },
+            {
+              "text": "Karachi",
+              "gold_label": "location",
+              "predicted_type_at_same_span": "ORG",
+              "sentence": "Gonu caused strong gusty winds and torrential rainfall along Pakistan 's Arabian Sea coast from Karachi to Gwadar ."
+            }
+          ]
+        },
+        "ORG": {
+          "false_positives": [
+            {
+              "text": "Taft Hotel",
+              "gold_label_at_same_span": "building",
+              "sentence": "In the early 1930s the band moved to the Grill Room of the Taft Hotel in New York ; the band was renamed `` George Hall and His Hotel Taft Orchestra `` ."
+            },
+            {
+              "text": "C-USA",
+              "gold_label_at_same_span": null,
+              "sentence": "They finished the season 14–19 , 9–9 in C-USA play to finish in seventh place ."
+            },
+            {
+              "text": "Huffington Post",
+              "gold_label_at_same_span": null,
+              "sentence": "He has caught the attention of major publications and media outlets such as CNN , The Huffington Post , Hypebeast , The Guardian , Juxtapoz Magazine , Daily Mail , NRDC , Aljazeera and Hi-Fructose Mag"
+            },
+            {
+              "text": "Guardian",
+              "gold_label_at_same_span": null,
+              "sentence": "He has caught the attention of major publications and media outlets such as CNN , The Huffington Post , Hypebeast , The Guardian , Juxtapoz Magazine , Daily Mail , NRDC , Aljazeera and Hi-Fructose Mag"
+            },
+            {
+              "text": "Daily Mail",
+              "gold_label_at_same_span": null,
+              "sentence": "He has caught the attention of major publications and media outlets such as CNN , The Huffington Post , Hypebeast , The Guardian , Juxtapoz Magazine , Daily Mail , NRDC , Aljazeera and Hi-Fructose Mag"
+            },
+            {
+              "text": "NRDC",
+              "gold_label_at_same_span": null,
+              "sentence": "He has caught the attention of major publications and media outlets such as CNN , The Huffington Post , Hypebeast , The Guardian , Juxtapoz Magazine , Daily Mail , NRDC , Aljazeera and Hi-Fructose Mag"
+            },
+            {
+              "text": "Quintus Petillius Cerialis",
+              "gold_label_at_same_span": "person",
+              "sentence": "The Ninth suffered a serious defeat at the Battle of Camulodunum under Quintus Petillius Cerialis in the rebellion of Boudica ( 61 ) , when most of the foot-soldiers were killed in a disastrous attemp"
+            },
+            {
+              "text": "Camulodunum ( Colchester",
+              "gold_label_at_same_span": null,
+              "sentence": "The Ninth suffered a serious defeat at the Battle of Camulodunum under Quintus Petillius Cerialis in the rebellion of Boudica ( 61 ) , when most of the foot-soldiers were killed in a disastrous attemp"
+            },
+            {
+              "text": "Union for Peru party",
+              "gold_label_at_same_span": null,
+              "sentence": "He is a Congressman representing Cajamarca for the period 2006–2011 , and belongs to the Union for Peru party ."
+            },
+            {
+              "text": "ODI",
+              "gold_label_at_same_span": null,
+              "sentence": "The lowest match aggregate in ODI history for England is 91 scored at the 1979 Cricket World Cup against Canada ."
+            },
+            {
+              "text": "Paraguay",
+              "gold_label_at_same_span": "location",
+              "sentence": "Victor Cristaldo ( born 10 May 1967 ) is a retired Argentine -born Australia n professional footballer of Paraguay an descent ."
+            },
+            {
+              "text": "State",
+              "gold_label_at_same_span": null,
+              "sentence": "Dublin is also served by Weston Airport and other small facilities , by a range of helicopter operators , and the military and some State services use Casement Aerodrome nearby ."
+            },
+            {
+              "text": "SFO",
+              "gold_label_at_same_span": null,
+              "sentence": "Furthermore , the SFO offered to pay reasonable legal costs ."
+            },
+            {
+              "text": "Morgan",
+              "gold_label_at_same_span": null,
+              "sentence": "Early communities began to appear at the beginning of the 19th century , including Lynchburg , Harrisburg , and Rightor 's Point ( modern Morgan 's Point ) in the 1820s ."
+            },
+            {
+              "text": "Dorsa",
+              "gold_label_at_same_span": "person",
+              "sentence": "Dorsa has a Bachelor of Music in Composition from California State University , Northridge in 2001 , Master of Music in Harpsichord Performance at Cal State Northridge in 2004 , and a Doctor of Musica"
+            }
+          ],
+          "false_negatives": [
+            {
+              "text": "George Hall and His Hotel Taft Orchestra",
+              "gold_label": "organization",
+              "predicted_type_at_same_span": null,
+              "sentence": "In the early 1930s the band moved to the Grill Room of the Taft Hotel in New York ; the band was renamed `` George Hall and His Hotel Taft Orchestra `` ."
+            },
+            {
+              "text": "The Huffington Post",
+              "gold_label": "organization",
+              "predicted_type_at_same_span": null,
+              "sentence": "He has caught the attention of major publications and media outlets such as CNN , The Huffington Post , Hypebeast , The Guardian , Juxtapoz Magazine , Daily Mail , NRDC , Aljazeera and Hi-Fructose Mag"
+            },
+            {
+              "text": "The Guardian",
+              "gold_label": "organization",
+              "predicted_type_at_same_span": null,
+              "sentence": "He has caught the attention of major publications and media outlets such as CNN , The Huffington Post , Hypebeast , The Guardian , Juxtapoz Magazine , Daily Mail , NRDC , Aljazeera and Hi-Fructose Mag"
+            },
+            {
+              "text": "Daily Mail , NRDC",
+              "gold_label": "organization",
+              "predicted_type_at_same_span": null,
+              "sentence": "He has caught the attention of major publications and media outlets such as CNN , The Huffington Post , Hypebeast , The Guardian , Juxtapoz Magazine , Daily Mail , NRDC , Aljazeera and Hi-Fructose Mag"
+            },
+            {
+              "text": "Aljazeera",
+              "gold_label": "organization",
+              "predicted_type_at_same_span": "PERSON",
+              "sentence": "He has caught the attention of major publications and media outlets such as CNN , The Huffington Post , Hypebeast , The Guardian , Juxtapoz Magazine , Daily Mail , NRDC , Aljazeera and Hi-Fructose Mag"
+            },
+            {
+              "text": "Hi-Fructose Magazine",
+              "gold_label": "organization",
+              "predicted_type_at_same_span": null,
+              "sentence": "He has caught the attention of major publications and media outlets such as CNN , The Huffington Post , Hypebeast , The Guardian , Juxtapoz Magazine , Daily Mail , NRDC , Aljazeera and Hi-Fructose Mag"
+            },
+            {
+              "text": "Peru party",
+              "gold_label": "organization",
+              "predicted_type_at_same_span": null,
+              "sentence": "He is a Congressman representing Cajamarca for the period 2006–2011 , and belongs to the Union for Peru party ."
+            },
+            {
+              "text": "Sir Christopher Hatton School",
+              "gold_label": "organization",
+              "predicted_type_at_same_span": null,
+              "sentence": "He was born in Wellingborough , Northamptonshire , where he attended Victoria Junior School , Westfield Boys School and Sir Christopher Hatton School ."
+            },
+            {
+              "text": "England",
+              "gold_label": "organization",
+              "predicted_type_at_same_span": "LOCATION",
+              "sentence": "The lowest match aggregate in ODI history for England is 91 scored at the 1979 Cricket World Cup against Canada ."
+            },
+            {
+              "text": "Canada",
+              "gold_label": "organization",
+              "predicted_type_at_same_span": "LOCATION",
+              "sentence": "The lowest match aggregate in ODI history for England is 91 scored at the 1979 Cricket World Cup against Canada ."
+            },
+            {
+              "text": "Los Angeles County Fire Department Engine 51",
+              "gold_label": "organization",
+              "predicted_type_at_same_span": null,
+              "sentence": "Perhaps the best known Ward LaFrance product was the P-80 `` Ambassador '' model of pumper , one of which was donated as product placement by the company to be used as the fictional Los Angeles County"
+            },
+            {
+              "text": "Maynooth Seminary",
+              "gold_label": "organization",
+              "predicted_type_at_same_span": "PERSON",
+              "sentence": "Kenyon entered Maynooth Seminary in 1829 – the year of Catholic Emancipation ."
+            },
+            {
+              "text": "Receiver Records",
+              "gold_label": "organization",
+              "predicted_type_at_same_span": null,
+              "sentence": "He went on to produce Kim Fowley and the BMX Bandits ( band ) Receiver Records ' album `` Hidden Agenda At the Thirteenth Not `` ."
+            },
+            {
+              "text": "Kōeido",
+              "gold_label": "organization",
+              "predicted_type_at_same_span": "PERSON",
+              "sentence": "The founder of Kōeido ( the purveyors of Kibi dango ) authored a travel guide in 1895 , in which he claimed that Kibitsuhiko rolled with his own hand some kibi dango to give to Emperor Jimmu who stopp"
+            },
+            {
+              "text": "Kibitsuhiko",
+              "gold_label": "organization",
+              "predicted_type_at_same_span": "PERSON",
+              "sentence": "The founder of Kōeido ( the purveyors of Kibi dango ) authored a travel guide in 1895 , in which he claimed that Kibitsuhiko rolled with his own hand some kibi dango to give to Emperor Jimmu who stopp"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "notes": [
+    "The model is pretrained; it was not trained or tuned on Few-NERD here.",
+    "A prediction is correct only if its span and type both match exactly.",
+    "Gold spans are runs of identical labels (Few-NERD has no begin/inside markers), so two adjacent entities of the same type count as one.",
+    "Few-NERD is Wikipedia text, not witness statements or incident reports.",
+    "Phones and plates come from our own rules and are not measured here (no labels exist)."
+  ]
+}
