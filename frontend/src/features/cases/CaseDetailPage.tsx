@@ -14,6 +14,7 @@ import {
   Network,
   Trash2,
   UserPlus,
+  Users,
 } from 'lucide-react'
 import Button from '../../components/ui/Button'
 import { Card } from '../../components/ui/Card'
@@ -416,6 +417,13 @@ export default function CaseDetailPage() {
               >
                 <FileText className="h-4 w-4" aria-hidden="true" />
                 Evidence
+              </Link>
+                            <Link
+                to={`/cases/${item.id}/entities`}
+                className="inline-flex items-center gap-2 rounded-lg border border-line bg-ink-800 px-4 py-2 text-sm font-medium text-fg hover:bg-ink-700"
+              >
+                <Users className="h-4 w-4" aria-hidden="true" />
+                Entities
               </Link>
                             <Link
                 to={`/cases/${item.id}/review`}

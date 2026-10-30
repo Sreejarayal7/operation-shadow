@@ -12,6 +12,7 @@ import CasesPage from './features/cases/CasesPage'
 import ComponentTestPage from './features/dashboard/ComponentTestPage'
 import DashboardPage from './features/dashboard/DashboardPage'
 import DatasetsPage from './features/datasets/DatasetsPage'
+import EntitiesPage from './features/entities/EntitiesPage'
 import EvidenceDetailPage from './features/evidence/EvidenceDetailPage'
 import EvidencePage from './features/evidence/EvidencePage'
 import GraphPage from './features/graph/GraphPage'
@@ -59,6 +60,7 @@ export default function App() {
                   <Route path="cases/:caseId" element={<CaseDetailPage />} />
                   <Route path="cases/:caseId/evidence" element={<EvidencePage />} />
                   <Route path="cases/:caseId/evidence/:evidenceId" element={<EvidenceDetailPage />} />
+                  <Route path="cases/:caseId/entities" element={<EntitiesPage />} />
                   <Route path="cases/:caseId/review" element={<ReviewPage />} />
                   <Route path="cases/:caseId/graph" element={<GraphPage />} />
                   <Route path="cases/:caseId/timeline" element={<TimelinePage />} />
