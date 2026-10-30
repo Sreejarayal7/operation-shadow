@@ -93,7 +93,7 @@ def main() -> None:
         stored = db.scalar(select(func.count()).select_from(EvaluationRun).where(EvaluationRun.dataset_id == dataset.id))
         print(f"dataset: {DATASET_NAME} ({dataset.id})")
         print(f"result file: {REPORT.name}  sha256 {sha[:16]}...")
-        print(f"rows prepared: {len(entries)} | inserted now: {inserted} | stored in total: {stored}")
+        print(f"rows prepared: {len(entries)} | stored in total: {stored}")
         print("\nRun it again at any time: nothing is duplicated.")
 
 
