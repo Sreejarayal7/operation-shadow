@@ -14,6 +14,7 @@ from app.routers import (
     auth,
     candidates,
     cases,
+    dashboard,
     datasets,
     decisions,
     entities,
@@ -62,6 +63,7 @@ app.include_router(graph.router)
 app.include_router(entities.router)
 app.include_router(timeline.router)
 app.include_router(datasets.router)
+app.include_router(dashboard.router)
 
 
 @app.get("/health")
