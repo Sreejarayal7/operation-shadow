@@ -4,6 +4,7 @@ import { Construction } from 'lucide-react'
 import AppLayout from './components/layout/AppLayout'
 import { EmptyState } from './components/ui/Feedback'
 import { ToastProvider } from './components/ui/Toast'
+import AuditPage from './features/audit/AuditPage'
 import { AuthProvider } from './features/auth/AuthContext'
 import AuthPage from './features/auth/AuthPage'
 import { ProtectedRoute, PublicOnlyRoute } from './features/auth/RouteGuards'
@@ -13,8 +14,8 @@ import ComponentTestPage from './features/dashboard/ComponentTestPage'
 import DashboardPage from './features/dashboard/DashboardPage'
 import DatasetsPage from './features/datasets/DatasetsPage'
 import EntitiesPage from './features/entities/EntitiesPage'
-import EvidenceDetailPage from './features/evidence/EvidenceDetailPage'
 import EntityDetailPage from './features/entities/EntityDetailPage'
+import EvidenceDetailPage from './features/evidence/EvidenceDetailPage'
 import EvidencePage from './features/evidence/EvidencePage'
 import GraphPage from './features/graph/GraphPage'
 import ReviewPage from './features/review/ReviewPage'
@@ -40,7 +41,6 @@ const placeholderPages = [
   { path: 'graph', title: 'Relationship Graph' },
   { path: 'review', title: 'Review Center' },
   { path: 'timeline', title: 'Timeline' },
-  { path: 'audit', title: 'Audit Log' },
   { path: 'settings', title: 'Settings' },
 ]
 
@@ -62,10 +62,11 @@ export default function App() {
                   <Route path="cases/:caseId/evidence" element={<EvidencePage />} />
                   <Route path="cases/:caseId/evidence/:evidenceId" element={<EvidenceDetailPage />} />
                   <Route path="cases/:caseId/entities" element={<EntitiesPage />} />
-                                    <Route path="cases/:caseId/entities/:entityId" element={<EntityDetailPage />} />
+                  <Route path="cases/:caseId/entities/:entityId" element={<EntityDetailPage />} />
                   <Route path="cases/:caseId/review" element={<ReviewPage />} />
                   <Route path="cases/:caseId/graph" element={<GraphPage />} />
                   <Route path="cases/:caseId/timeline" element={<TimelinePage />} />
+                  <Route path="audit" element={<AuditPage />} />
                   <Route path="datasets" element={<DatasetsPage />} />
                   <Route path="test" element={<ComponentTestPage />} />
                   {placeholderPages.map(({ path, title }) => (
