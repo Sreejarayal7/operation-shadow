@@ -11,6 +11,7 @@ import CaseDetailPage from './features/cases/CaseDetailPage'
 import CasesPage from './features/cases/CasesPage'
 import ComponentTestPage from './features/dashboard/ComponentTestPage'
 import DashboardPage from './features/dashboard/DashboardPage'
+import DatasetsPage from './features/datasets/DatasetsPage'
 import EvidenceDetailPage from './features/evidence/EvidenceDetailPage'
 import EvidencePage from './features/evidence/EvidencePage'
 import GraphPage from './features/graph/GraphPage'
@@ -38,7 +39,6 @@ const placeholderPages = [
   { path: 'review', title: 'Review Center' },
   { path: 'timeline', title: 'Timeline' },
   { path: 'audit', title: 'Audit Log' },
-  { path: 'datasets', title: 'Dataset Management' },
   { path: 'settings', title: 'Settings' },
 ]
 
@@ -62,6 +62,7 @@ export default function App() {
                   <Route path="cases/:caseId/review" element={<ReviewPage />} />
                   <Route path="cases/:caseId/graph" element={<GraphPage />} />
                   <Route path="cases/:caseId/timeline" element={<TimelinePage />} />
+                  <Route path="datasets" element={<DatasetsPage />} />
                   <Route path="test" element={<ComponentTestPage />} />
                   {placeholderPages.map(({ path, title }) => (
                     <Route key={path} path={path} element={<Placeholder title={title} />} />
