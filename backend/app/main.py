@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session
 from app.core.config import get_settings
 from app.db.session import get_db
 from app.routers import (
+    audit,
     auth,
     candidates,
     cases,
@@ -64,6 +65,7 @@ app.include_router(entities.router)
 app.include_router(timeline.router)
 app.include_router(datasets.router)
 app.include_router(dashboard.router)
+app.include_router(audit.router)
 
 
 @app.get("/health")
