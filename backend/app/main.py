@@ -43,15 +43,21 @@ async def lifespan(app: FastAPI):
     del startup_task
 
 
-app = FastAPI(title="Operation Shadow API", lifespan=lifespan)
+app = FastAPI(
+    title="Operation Shadow API",
+    lifespan=lifespan,
+    docs_url=None if settings.is_production else "/docs",
+    redoc_url=None,
+    openapi_url=None if settings.is_production else "/openapi.json",
+)
 
 # Only the origins listed in CORS_ORIGINS (.env) may call this API from a browser.
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origin_list,
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST", "PATCH", "DELETE"],
+    allow_headers=["Authorization", "Content-Type"],
 )
 
 app.include_router(auth.router)

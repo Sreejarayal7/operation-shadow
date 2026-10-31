@@ -1,5 +1,6 @@
 from functools import lru_cache
 
+from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -8,6 +9,8 @@ class Settings(BaseSettings):
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
+    # "development" or "production". Production turns on stricter checks.
+    environment: str = "development"
     database_url: str
     jwt_secret: str
     jwt_algorithm: str = "HS256"
@@ -22,6 +25,20 @@ class Settings(BaseSettings):
     @property
     def cors_origin_list(self) -> list[str]:
         return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
+
+    @property
+    def is_production(self) -> bool:
+        return self.environment.lower() == "production"
+
+    @model_validator(mode="after")
+    def check_security(self):
+        if len(self.jwt_secret) < 32:
+            raise ValueError("JWT_SECRET must be at least 32 characters")
+        if "*" in self.cors_origin_list:
+            raise ValueError("CORS_ORIGINS must not contain *")
+        if self.is_production and not self.cookie_secure:
+            raise ValueError("COOKIE_SECURE must be true when ENVIRONMENT=production")
+        return self
 
 
 @lru_cache
