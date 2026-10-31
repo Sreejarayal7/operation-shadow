@@ -3,6 +3,7 @@ from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
 from app.core.deps import get_current_user
+from app.core.rate_limit import login_limiter, register_limiter
 from app.core.security import create_access_token, hash_password, verify_password
 from app.db.session import get_db
 from app.models.user import User
@@ -47,7 +48,12 @@ def _clear_refresh_cookie(response: Response) -> None:
     response.delete_cookie(key=COOKIE_NAME, path=COOKIE_PATH)
 
 
-@router.post("/register", response_model=UserOut, status_code=status.HTTP_201_CREATED)
+@router.post(
+    "/register",
+    response_model=UserOut,
+    status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(register_limiter)],
+)
 def register(body: RegisterRequest, db: Session = Depends(get_db)):
     try:
         user = create_user(db, body.email, body.full_name, body.password)
@@ -57,7 +63,7 @@ def register(body: RegisterRequest, db: Session = Depends(get_db)):
     return user
 
 
-@router.post("/login", response_model=TokenOut)
+@router.post("/login", response_model=TokenOut, dependencies=[Depends(login_limiter)])
 def login(body: LoginRequest, response: Response, db: Session = Depends(get_db)):
     user = get_user_by_email(db, body.email)
     password_ok = verify_password(body.password, user.password_hash if user else _DUMMY_HASH)

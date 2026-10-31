@@ -9,6 +9,8 @@ _test_url = make_url(get_settings().database_url).set(database="operation_shadow
 os.environ["DATABASE_URL"] = _test_url.render_as_string(hide_password=False)
 # Tests call the processing code directly, so no background tasks should start by themselves.
 os.environ["AUTO_PROCESS"] = "false"
+# Rate limits are switched on only inside tests/test_rate_limit.py.
+os.environ["RATE_LIMIT_ENABLED"] = "false"
 get_settings.cache_clear()
 assert make_url(get_settings().database_url).database == "operation_shadow_test"
 assert get_settings().auto_process is False

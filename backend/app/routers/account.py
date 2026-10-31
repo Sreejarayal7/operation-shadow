@@ -2,6 +2,7 @@ from fastapi import APIRouter, Cookie, Depends, HTTPException, Response, status
 from sqlalchemy.orm import Session
 
 from app.core.deps import get_current_user
+from app.core.rate_limit import password_limiter
 from app.db.session import get_db
 from app.models.user import User
 from app.routers.auth import COOKIE_NAME, _set_refresh_cookie
@@ -33,7 +34,11 @@ def profile(
     return update_profile(db, current_user, body.full_name)
 
 
-@router.post("/account/password", status_code=status.HTTP_204_NO_CONTENT)
+@router.post(
+    "/account/password",
+    status_code=status.HTTP_204_NO_CONTENT,
+    dependencies=[Depends(password_limiter)],
+)
 def password(
     body: PasswordChange,
     response: Response,

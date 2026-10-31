@@ -21,6 +21,8 @@ class Settings(BaseSettings):
     cors_origins: str = "http://localhost:5173"
     # Run entity extraction in the background after evidence is added or edited.
     auto_process: bool = True
+    # Limit login, register and password-change attempts per IP.
+    rate_limit_enabled: bool = True
 
     @property
     def cors_origin_list(self) -> list[str]:
