@@ -20,3 +20,7 @@ backend/uploads/
 # Editor/OS
 .vscode/
 .DS_Store
+
+# Few-NERD result files contain Wikipedia sentences (not committed)
+backend/data/evaluation/fewnerd_test_eval.json
+backend/data/evaluation/fewnerd_test_eval_sample.json
