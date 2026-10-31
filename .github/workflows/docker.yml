@@ -1,0 +1,58 @@
+name: Docker build and smoke test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      POSTGRES_PASSWORD: ci-only-db-password-change-me
+      JWT_SECRET: ci-only-jwt-secret-that-is-long-enough-0123456789abcdef
+      ENVIRONMENT: development
+      COOKIE_SECURE: "false"
+      CORS_ORIGINS: http://localhost:8080
+      VITE_API_URL: http://localhost:8000
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build images
+        run: docker compose build
+
+      - name: Start the stack
+        run: docker compose up -d
+
+      - name: Wait for the database health check
+        run: |
+          for i in $(seq 1 60); do
+            if curl -fsS http://localhost:8000/health/db; then echo; exit 0; fi
+            sleep 5
+          done
+          docker compose logs backend
+          exit 1
+
+      - name: Register and log in
+        run: |
+          curl -fsS -X POST http://localhost:8000/auth/register \
+            -H "Content-Type: application/json" \
+            -d '{"email":"ci@example.com","full_name":"CI User","password":"Ci-pass-12345"}'
+          echo
+          curl -fsS -X POST http://localhost:8000/auth/login \
+            -H "Content-Type: application/json" \
+            -d '{"email":"ci@example.com","password":"Ci-pass-12345"}' | grep -q access_token
+          echo "login ok"
+
+      - name: Frontend is served
+        run: curl -fsS http://localhost:8080/ | grep -qi "<div id=\"root\""
+
+      - name: Show logs on failure
+        if: failure()
+        run: docker compose logs
+
+      - name: Stop the stack
+        if: always()
+        run: docker compose down -v
