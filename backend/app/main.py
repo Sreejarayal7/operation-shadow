@@ -9,6 +9,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
+from app.core.security_headers import SecurityHeadersMiddleware
 from app.db.session import get_db
 from app.routers import (
     account,
@@ -52,6 +53,8 @@ app = FastAPI(
 )
 
 # Only the origins listed in CORS_ORIGINS (.env) may call this API from a browser.
+app.add_middleware(SecurityHeadersMiddleware)
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origin_list,
