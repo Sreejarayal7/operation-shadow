@@ -42,3 +42,4 @@ class RateLimiter:
 login_limiter = RateLimiter(max_requests=10, window_seconds=60)
 register_limiter = RateLimiter(max_requests=5, window_seconds=600)
 password_limiter = RateLimiter(max_requests=5, window_seconds=300)
+refresh_limiter = RateLimiter(max_requests=30, window_seconds=60)

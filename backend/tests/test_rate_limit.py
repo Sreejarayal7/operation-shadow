@@ -1,10 +1,15 @@
 import pytest
 
 from app.core.config import get_settings
-from app.core.rate_limit import login_limiter, password_limiter, register_limiter
+from app.core.rate_limit import (
+    login_limiter,
+    password_limiter,
+    refresh_limiter,
+    register_limiter,
+)
 from tests.helpers import PASSWORD, auth_headers, login, register
 
-_LIMITERS = (login_limiter, register_limiter, password_limiter)
+_LIMITERS = (login_limiter, register_limiter, password_limiter, refresh_limiter)
 
 
 @pytest.fixture
@@ -48,3 +53,12 @@ def test_password_change_is_limited(client, limits_on):
         assert client.post("/account/password", json=body, headers=headers).status_code == 400
 
     assert client.post("/account/password", json=body, headers=headers).status_code == 429
+
+
+def test_refresh_is_limited(client, limits_on):
+    for _ in range(30):
+        assert client.post("/auth/refresh").status_code == 401
+
+    blocked = client.post("/auth/refresh")
+    assert blocked.status_code == 429
+    assert int(blocked.headers["retry-after"]) > 0

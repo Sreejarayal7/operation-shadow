@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
 from app.core.deps import get_current_user
-from app.core.rate_limit import login_limiter, register_limiter
+from app.core.rate_limit import login_limiter, refresh_limiter, register_limiter
 from app.core.security import create_access_token, hash_password, verify_password
 from app.db.session import get_db
 from app.models.user import User
@@ -85,7 +85,7 @@ def login(body: LoginRequest, response: Response, db: Session = Depends(get_db))
     return TokenOut(access_token=create_access_token(str(user.id)), user=user)
 
 
-@router.post("/refresh", response_model=TokenOut)
+@router.post("/refresh", response_model=TokenOut, dependencies=[Depends(refresh_limiter)])
 def refresh(
     response: Response,
     refresh_token: str | None = Cookie(default=None, alias=COOKIE_NAME),
