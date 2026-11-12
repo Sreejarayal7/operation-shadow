@@ -16,7 +16,7 @@ jobs:
       ENVIRONMENT: development
       COOKIE_SECURE: "false"
       CORS_ORIGINS: http://localhost:8080
-      VITE_API_URL: http://localhost:8000
+      VITE_API_URL: /api
     steps:
       - uses: actions/checkout@v4
 
@@ -26,25 +26,34 @@ jobs:
       - name: Start the stack
         run: docker compose up -d
 
-      - name: Wait for the database health check
+      - name: Wait for the database health check (through nginx)
         run: |
           for i in $(seq 1 60); do
-            if curl -fsS http://localhost:8000/health/db; then echo; exit 0; fi
+            if curl -fsS http://localhost:8080/api/health/db; then echo; exit 0; fi
             sleep 5
           done
-          docker compose logs backend
+          docker compose logs
           exit 1
 
-      - name: Register and log in
+      - name: Register
         run: |
-          curl -fsS -X POST http://localhost:8000/auth/register \
+          curl -fsS -X POST http://localhost:8080/api/auth/register \
             -H "Content-Type: application/json" \
             -d '{"email":"ci@example.com","full_name":"CI User","password":"Ci-pass-12345"}'
           echo
-          curl -fsS -X POST http://localhost:8000/auth/login \
+
+      - name: Log in and check the cookie path
+        run: |
+          curl -fsS -D headers.txt -c jar.txt -X POST http://localhost:8080/api/auth/login \
             -H "Content-Type: application/json" \
             -d '{"email":"ci@example.com","password":"Ci-pass-12345"}' | grep -q access_token
-          echo "login ok"
+          grep -i "^set-cookie: refresh_token=" headers.txt | grep -qi "path=/api/auth"
+          echo "login ok, cookie path rewritten"
+
+      - name: Refresh with the cookie
+        run: |
+          curl -fsS -b jar.txt -c jar.txt -X POST http://localhost:8080/api/auth/refresh | grep -q access_token
+          echo "refresh ok"
 
       - name: Frontend is served
         run: curl -fsS http://localhost:8080/ | grep -qi "<div id=\"root\""
