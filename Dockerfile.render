@@ -1,0 +1,37 @@
+FROM node:24-slim AS frontend
+WORKDIR /app
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci
+COPY frontend/ .
+ENV VITE_API_URL=/api
+RUN npm run build
+
+FROM python:3.12-slim
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends nginx gettext-base \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY backend/requirements.txt .
+RUN pip install -r requirements.txt
+
+COPY backend/alembic.ini .
+COPY backend/alembic ./alembic
+COPY backend/app ./app
+COPY --from=frontend /app/dist /usr/share/nginx/html
+
+COPY deploy/nginx.conf.template /etc/nginx/nginx.conf.template
+COPY deploy/start.sh /start.sh
+
+RUN useradd --create-home appuser \
+    && mkdir -p /app/uploads \
+    && chown -R appuser:appuser /app \
+    && sed -i 's/\r$//' /start.sh \
+    && chmod +x /start.sh
+
+EXPOSE 10000
+CMD ["/start.sh"]

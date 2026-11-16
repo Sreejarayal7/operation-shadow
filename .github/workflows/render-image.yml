@@ -1,0 +1,78 @@
+name: Bundled image build and smoke test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  bundled:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the single-container image
+        run: docker build -f Dockerfile.render -t shadow-render .
+
+      - name: Start Postgres
+        run: |
+          docker network create shadow
+          docker run -d --name db --network shadow \
+            -e POSTGRES_PASSWORD=ci-only-db-password -e POSTGRES_DB=operation_shadow postgres:18
+          for i in $(seq 1 30); do
+            if docker exec db pg_isready -U postgres -d operation_shadow; then exit 0; fi
+            sleep 2
+          done
+          docker logs db
+          exit 1
+
+      - name: Start the app
+        run: |
+          docker run -d --name app --network shadow -p 10000:10000 \
+            -e PORT=10000 \
+            -e DATABASE_URL=postgres://postgres:ci-only-db-password@db:5432/operation_shadow \
+            -e JWT_SECRET=ci-only-jwt-secret-that-is-long-enough-0123456789abcdef \
+            -e ENVIRONMENT=development -e COOKIE_SECURE=false \
+            shadow-render
+
+      - name: Wait for the database check (through nginx)
+        run: |
+          for i in $(seq 1 60); do
+            if curl -fsS http://localhost:10000/api/health/db; then echo; exit 0; fi
+            sleep 5
+          done
+          docker logs app
+          exit 1
+
+      - name: Register
+        run: |
+          curl -fsS -X POST http://localhost:10000/api/auth/register \
+            -H "Content-Type: application/json" \
+            -d '{"email":"ci@example.com","full_name":"CI User","password":"Ci-pass-12345"}'
+          echo
+
+      - name: Log in and check the cookie path
+        run: |
+          curl -fsS -D headers.txt -c jar.txt -X POST http://localhost:10000/api/auth/login \
+            -H "Content-Type: application/json" \
+            -d '{"email":"ci@example.com","password":"Ci-pass-12345"}' | grep -q access_token
+          grep -i "^set-cookie: refresh_token=" headers.txt | grep -qi "path=/api/auth"
+          echo "login ok, cookie path rewritten"
+
+      - name: Refresh with the cookie
+        run: |
+          curl -fsS -b jar.txt -c jar.txt -X POST http://localhost:10000/api/auth/refresh | grep -q access_token
+          echo "refresh ok"
+
+      - name: Frontend is served
+        run: curl -fsS http://localhost:10000/ | grep -qi "<div id=\"root\""
+
+      - name: Show logs on failure
+        if: failure()
+        run: docker logs app
+
+      - name: Clean up
+        if: always()
+        run: docker rm -f app db
